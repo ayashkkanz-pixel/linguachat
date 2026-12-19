@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"name": "linguachat",
+			"path": ".."
+		},
+		{
+			"name": "staticfiles",
+			"path": "../../../../Desktop/prog/linguachat/staticfiles"
+		}
+	],
+	"settings": {}
+}
