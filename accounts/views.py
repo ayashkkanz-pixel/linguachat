@@ -29,7 +29,8 @@ def register(request):
     if request.method == "POST" and form.is_valid():
         user = form.save()
         login(request, user, backend="accounts.backends.EmailOrUsernameBackend")
-        messages.success(request, _("Тіркелу сәтті өтті! Енді профиліңізді толтырыңыз."))
+        messages.success(request, _(
+            "Тіркелу сәтті өтті! Енді профиліңізді толтырыңыз."))
         return redirect("accounts:profile_edit")
     return render(request, "accounts/register.html", {"form": form})
 
@@ -52,12 +53,14 @@ def profile(request):
 @login_required
 def profile_edit(request):
     profile = request.user.profile
-    form = ProfileForm(request.POST or None, request.FILES or None, instance=profile)
+    form = ProfileForm(request.POST or None,
+                       request.FILES or None, instance=profile)
     if request.method == "POST" and form.is_valid():
         form.save()
         # Ана тілі тізімде «үйреніп жүрмін» ретінде тұрса — алып тастаймыз
         if profile.native_language_id:
-            UserLanguage.objects.filter(user=request.user, language_id=profile.native_language_id).delete()
+            UserLanguage.objects.filter(
+                user=request.user, language_id=profile.native_language_id).delete()
         messages.success(request, _("Профиль сақталды."))
         return redirect("accounts:profile_edit")
 
@@ -84,7 +87,8 @@ def avatar_update(request):
             form.save()
             messages.success(request, _("Аватар жаңартылды."))
         else:
-            messages.error(request, _("Сурет файлын таңдаңыз (JPG, PNG, WEBP)."))
+            messages.error(request, _(
+                "Сурет файлын таңдаңыз (JPG, PNG, WEBP)."))
     return redirect(safe_next(request, "accounts:profile"))
 
 
@@ -92,7 +96,8 @@ def avatar_update(request):
 @require_POST
 def banner_update(request):
     """Баннерге өз суретін жүктеу."""
-    form = BannerForm(request.POST, request.FILES, instance=request.user.profile)
+    form = BannerForm(request.POST, request.FILES,
+                      instance=request.user.profile)
     if request.FILES.get("banner") and form.is_valid():
         form.save()
         messages.success(request, _("Баннер жаңартылды."))
@@ -109,7 +114,8 @@ def language_add(request):
         item = form.save(commit=False)
         item.user = request.user
         item.save()
-        messages.success(request, _("%(name)s қосылды.") % {"name": item.language.label})
+        messages.success(request, _("%(name)s қосылды.") %
+                         {"name": item.language.label})
     else:
         for errors in form.errors.values():
             for error in errors:
@@ -130,7 +136,8 @@ def language_delete(request, pk):
 @login_required
 def user_detail(request, username):
     profile_user = get_object_or_404(
-        User.objects.select_related("profile__native_language").prefetch_related("user_languages__language"),
+        User.objects.select_related("profile__native_language").prefetch_related(
+            "user_languages__language"),
         username=username,
         is_active=True,
     )
@@ -151,7 +158,8 @@ def user_detail(request, username):
     }
     if not is_self:
         context["match"] = match_info(
-            language_sets(request.user), interests_set(request.user), profile_user, Language.objects.in_bulk()
+            language_sets(request.user), interests_set(
+                request.user), profile_user, Language.objects.in_bulk()
         )
     return render(request, "accounts/user_detail.html", context)
 
@@ -160,7 +168,8 @@ def user_detail(request, username):
 def find_partners(request):
     form = PartnerSearchForm(request.GET or None)
     users = (
-        User.objects.filter(is_active=True, is_superuser=False, profile__is_open_to_chat=True)
+        User.objects.filter(is_active=True, is_superuser=False,
+                            profile__is_open_to_chat=True)
         .exclude(pk=request.user.pk)
         .select_related("profile__native_language")
         .prefetch_related("user_languages__language")
@@ -184,7 +193,8 @@ def find_partners(request):
                     user_languages__language=language, user_languages__kind=UserLanguage.KIND_LEARNING
                 )
             else:
-                users = users.filter(Q(profile__native_language=language) | Q(user_languages__language=language))
+                users = users.filter(Q(profile__native_language=language) | Q(
+                    user_languages__language=language))
             # деңгей тек үйреніп жүргендерде болады, ана тілінде сөйлейтіндерге қолданбаймыз
             if level and role != PartnerSearchForm.ROLE_NATIVE:
                 users = users.filter(
@@ -238,9 +248,12 @@ def friends_page(request):
     outgoing = FriendRequest.objects.filter(from_user=request.user, status=FriendRequest.PENDING).select_related(
         "to_user__profile__native_language"
     )
-    friends = friends_of(request.user).prefetch_related("user_languages__language").order_by("username")
-    tab = request.GET.get("tab") or ("requests" if incoming.exists() else "friends")
-    context = {"friends": friends, "incoming": incoming, "outgoing": outgoing, "tab": tab}
+    friends = friends_of(request.user).prefetch_related(
+        "user_languages__language").order_by("username")
+    tab = request.GET.get("tab") or (
+        "requests" if incoming.exists() else "friends")
+    context = {"friends": friends, "incoming": incoming,
+               "outgoing": outgoing, "tab": tab}
     return render(request, "accounts/friends.html", context)
 
 
@@ -255,24 +268,28 @@ def friend_send(request, username):
         req.status = FriendRequest.ACCEPTED
         req.responded_at = timezone.now()
         req.save(update_fields=["status", "responded_at"])
-        messages.success(request, _("%(name)s енді сіздің досыңыз!") % {"name": other.profile.display_name})
+        messages.success(request, _("%(name)s енді сіздің досыңыз!") % {
+                         "name": other.profile.display_name})
     elif rel == "none":
         FriendRequest.objects.update_or_create(
             from_user=request.user,
             to_user=other,
             defaults={"status": FriendRequest.PENDING, "responded_at": None},
         )
-        messages.success(request, _("%(name)s пайдаланушысына достық сұранысы жіберілді.") % {"name": other.profile.display_name})
+        messages.success(request, _("%(name)s пайдаланушысына достық сұранысы жіберілді.") % {
+                         "name": other.profile.display_name})
     return redirect(safe_next(request, "accounts:friends"))
 
 
 @login_required
 @require_POST
 def friend_respond(request, pk, action):
-    req = get_object_or_404(FriendRequest, pk=pk, to_user=request.user, status=FriendRequest.PENDING)
+    req = get_object_or_404(FriendRequest, pk=pk,
+                            to_user=request.user, status=FriendRequest.PENDING)
     if action == "accept":
         req.status = FriendRequest.ACCEPTED
-        messages.success(request, _("%(name)s енді сіздің досыңыз!") % {"name": req.from_user.profile.display_name})
+        messages.success(request, _("%(name)s енді сіздің досыңыз!") % {
+                         "name": req.from_user.profile.display_name})
     else:
         req.status = FriendRequest.DECLINED
         messages.info(request, _("Сұраныс қабылданбады."))
@@ -284,7 +301,8 @@ def friend_respond(request, pk, action):
 @login_required
 @require_POST
 def friend_cancel(request, pk):
-    req = get_object_or_404(FriendRequest, pk=pk, from_user=request.user, status=FriendRequest.PENDING)
+    req = get_object_or_404(
+        FriendRequest, pk=pk, from_user=request.user, status=FriendRequest.PENDING)
     req.delete()
     messages.info(request, _("Достық сұранысы қайтарылды."))
     return redirect(safe_next(request, "accounts:friends"))
@@ -295,8 +313,10 @@ def friend_cancel(request, pk):
 def friend_remove(request, username):
     other = get_object_or_404(User, username=username)
     FriendRequest.objects.filter(
-        Q(from_user=request.user, to_user=other) | Q(from_user=other, to_user=request.user),
+        Q(from_user=request.user, to_user=other) | Q(
+            from_user=other, to_user=request.user),
         status=FriendRequest.ACCEPTED,
     ).delete()
-    messages.info(request, _("%(name)s достар тізімінен алынды.") % {"name": other.profile.display_name})
+    messages.info(request, _("%(name)s достар тізімінен алынды.") %
+                  {"name": other.profile.display_name})
     return redirect(safe_next(request, "accounts:friends"))

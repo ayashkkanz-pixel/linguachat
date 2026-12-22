@@ -13,7 +13,8 @@ class EmailOrUsernameBackend(ModelBackend):
         if not username or not password:
             return None
         username = username.strip()
-        users = UserModel.objects.filter(Q(username__iexact=username) | Q(email__iexact=username)).order_by("id")
+        users = UserModel.objects.filter(
+            Q(username__iexact=username) | Q(email__iexact=username)).order_by("id")
         user = users.first()
         if user is None:
             # Уақыт бойынша шабуылдан қорғану үшін хэшті бәрібір есептейміз

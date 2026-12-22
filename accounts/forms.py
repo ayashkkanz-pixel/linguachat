@@ -16,7 +16,8 @@ USERNAME_RE = re.compile(r"[A-Za-z][A-Za-z0-9_]{2,29}")
 
 
 class RegisterForm(StyledFormMixin, UserCreationForm):
-    full_name = forms.CharField(label=_("Аты-жөні"), max_length=120, required=False)
+    full_name = forms.CharField(
+        label=_("Аты-жөні"), max_length=120, required=False)
     email = forms.EmailField(label=_("Электрондық пошта"))
 
     field_order = ["full_name", "username", "email", "password1", "password2"]
@@ -28,15 +29,19 @@ class RegisterForm(StyledFormMixin, UserCreationForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.fields["username"].label = _("Логин")
-        self.fields["username"].help_text = _("Тек латын әріптері (a-z), сандар және _ белгісі. Мысалы: aruzhan99")
+        self.fields["username"].help_text = _(
+            "Тек латын әріптері (a-z), сандар және _ белгісі. Мысалы: aruzhan99")
         self.fields["username"].widget.attrs.update(
-            {"placeholder": "aruzhan99", "pattern": USERNAME_RE.pattern, "autocapitalize": "none", "spellcheck": "false"}
+            {"placeholder": "aruzhan99", "pattern": USERNAME_RE.pattern,
+                "autocapitalize": "none", "spellcheck": "false"}
         )
         self.fields["password1"].label = _("Құпиясөз")
-        self.fields["password1"].help_text = _("Кемінде 8 таңба, тек сандардан тұрмауы керек.")
+        self.fields["password1"].help_text = _(
+            "Кемінде 8 таңба, тек сандардан тұрмауы керек.")
         self.fields["password2"].label = _("Құпиясөзді қайталаңыз")
         self.fields["password2"].help_text = ""
-        self.fields["full_name"].widget.attrs["placeholder"] = _("Мысалы: Аружан Серікова")
+        self.fields["full_name"].widget.attrs["placeholder"] = _(
+            "Мысалы: Аружан Серікова")
         self.fields["email"].widget.attrs["placeholder"] = "example@mail.com"
 
     def clean_username(self):
@@ -93,16 +98,23 @@ class ProfileForm(StyledFormMixin, forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields["native_language"].empty_label = _("Ана тіліңізді таңдаңыз")
-        self.fields["gender"].choices = [("", _("Көрсетпеу"))] + list(self.fields["gender"].choices)[1:]
+        self.fields["native_language"].empty_label = _(
+            "Ана тіліңізді таңдаңыз")
+        self.fields["gender"].choices = [
+            ("", _("Көрсетпеу"))] + list(self.fields["gender"].choices)[1:]
         self.fields["learning_goal"].choices = [("", _("Мақсатыңызды таңдаңыз"))] + list(
             self.fields["learning_goal"].choices
         )[1:]
-        self.fields["interests"].widget.attrs["placeholder"] = _("саяхат, кітап оқу, музыка")
-        self.fields["favorite_topics"].widget.attrs["placeholder"] = _("кино, технология, тамақ")
-        self.fields["country"].widget.attrs["placeholder"] = _("Қазақстан, Астана")
-        self.fields["occupation"].widget.attrs["placeholder"] = _("Студент, Astana Polytechnic")
-        self.fields["availability"].widget.attrs["placeholder"] = _("Кешкі 19:00–22:00")
+        self.fields["interests"].widget.attrs["placeholder"] = _(
+            "саяхат, кітап оқу, музыка")
+        self.fields["favorite_topics"].widget.attrs["placeholder"] = _(
+            "кино, технология, тамақ")
+        self.fields["country"].widget.attrs["placeholder"] = _(
+            "Қазақстан, Астана")
+        self.fields["occupation"].widget.attrs["placeholder"] = _(
+            "Студент, Astana Polytechnic")
+        self.fields["availability"].widget.attrs["placeholder"] = _(
+            "Кешкі 19:00–22:00")
         self.fields["telegram"].widget.attrs["placeholder"] = "@username"
         self.fields["instagram"].widget.attrs["placeholder"] = "@username"
 
@@ -161,8 +173,10 @@ class PartnerSearchForm(StyledFormMixin, forms.Form):
     language = forms.ModelChoiceField(
         label=_("Тіл"), queryset=Language.objects.all(), required=False, empty_label=_("Барлық тілдер")
     )
-    role = forms.ChoiceField(label=_("Кімді іздейсіз"), choices=ROLE_CHOICES, required=False)
-    level = forms.ChoiceField(label=_("Деңгей"), choices=[("", _("Кез келген деңгей"))] + LEVEL_CHOICES, required=False)
+    role = forms.ChoiceField(label=_("Кімді іздейсіз"),
+                             choices=ROLE_CHOICES, required=False)
+    level = forms.ChoiceField(label=_("Деңгей"), choices=[(
+        "", _("Кез келген деңгей"))] + LEVEL_CHOICES, required=False)
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

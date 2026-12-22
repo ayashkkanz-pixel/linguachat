@@ -39,13 +39,15 @@ def relation(me, other):
 def relations_map(me):
     """Іздеу бетіндегі карточкалар үшін барлық байланыстарды бір сұраныспен алу."""
     result = {}
-    requests = FriendRequest.objects.filter(Q(from_user=me) | Q(to_user=me)).exclude(status=FriendRequest.DECLINED)
+    requests = FriendRequest.objects.filter(Q(from_user=me) | Q(
+        to_user=me)).exclude(status=FriendRequest.DECLINED)
     for req in requests:
         other_id = req.to_user_id if req.from_user_id == me.id else req.from_user_id
         if req.status == FriendRequest.ACCEPTED:
             result[other_id] = ("friends", req)
         elif other_id not in result:
-            result[other_id] = (("outgoing" if req.from_user_id == me.id else "incoming"), req)
+            result[other_id] = (
+                ("outgoing" if req.from_user_id == me.id else "incoming"), req)
     return result
 
 

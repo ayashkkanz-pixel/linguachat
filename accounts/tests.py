@@ -11,7 +11,8 @@ User = get_user_model()
 
 
 def make_user(username, native=None, **extra):
-    user = User.objects.create_user(username, f"{username}@mail.kz", "secret-pass-123", **extra)
+    user = User.objects.create_user(
+        username, f"{username}@mail.kz", "secret-pass-123", **extra)
     if native:
         user.profile.native_language = native
         user.profile.save()
@@ -20,7 +21,8 @@ def make_user(username, native=None, **extra):
 
 class RegisterTests(TestCase):
     def post(self, **fields):
-        data = {"username": "aruzhan99", "email": "a@mail.kz", "password1": "Qwerty-2026", "password2": "Qwerty-2026"}
+        data = {"username": "aruzhan99", "email": "a@mail.kz",
+                "password1": "Qwerty-2026", "password2": "Qwerty-2026"}
         data.update(fields)
         return self.client.post(reverse("accounts:register"), data)
 
@@ -43,8 +45,10 @@ class RegisterTests(TestCase):
 
     def test_login_by_email(self):
         make_user("dana")
-        self.assertIsNotNone(authenticate(username="DANA@mail.kz", password="secret-pass-123"))
-        self.assertIsNone(authenticate(username="dana@mail.kz", password="wrong"))
+        self.assertIsNotNone(authenticate(
+            username="DANA@mail.kz", password="secret-pass-123"))
+        self.assertIsNone(authenticate(
+            username="dana@mail.kz", password="wrong"))
 
 
 class LanguageFormTests(TestCase):
@@ -54,16 +58,19 @@ class LanguageFormTests(TestCase):
         self.user = make_user("aigerim", native=self.kk)
 
     def test_fluent_language_has_no_level(self):
-        form = UserLanguageForm({"language": self.en.pk, "kind": "speaks", "level": "B2"}, user=self.user)
+        form = UserLanguageForm(
+            {"language": self.en.pk, "kind": "speaks", "level": "B2"}, user=self.user)
         self.assertTrue(form.is_valid(), form.errors)
         self.assertEqual(form.cleaned_data["level"], "")
 
     def test_learning_language_requires_level(self):
-        form = UserLanguageForm({"language": self.en.pk, "kind": "learning", "level": ""}, user=self.user)
+        form = UserLanguageForm(
+            {"language": self.en.pk, "kind": "learning", "level": ""}, user=self.user)
         self.assertIn("level", form.errors)
 
     def test_native_language_cannot_be_added(self):
-        form = UserLanguageForm({"language": self.kk.pk, "kind": "learning", "level": "A1"}, user=self.user)
+        form = UserLanguageForm(
+            {"language": self.kk.pk, "kind": "learning", "level": "A1"}, user=self.user)
         self.assertIn("language", form.errors)
 
 
@@ -73,14 +80,17 @@ class MatchTests(TestCase):
         en = Language.objects.create(name="Ағылшын тілі", code="en")
         me = make_user("me", native=kk)
         other = make_user("john", native=en)
-        UserLanguage.objects.create(user=me, language=en, kind="learning", level="B1")
-        UserLanguage.objects.create(user=other, language=kk, kind="learning", level="A1")
+        UserLanguage.objects.create(
+            user=me, language=en, kind="learning", level="B1")
+        UserLanguage.objects.create(
+            user=other, language=kk, kind="learning", level="A1")
         me.profile.interests = "музыка, кино"
         me.profile.save()
         other.profile.interests = "Кино, спорт"
         other.profile.save()
 
-        info = match_info(language_sets(me), interests_set(me), other, Language.objects.in_bulk())
+        info = match_info(language_sets(me), interests_set(
+            me), other, Language.objects.in_bulk())
         self.assertTrue(info["perfect"])
         self.assertEqual(info["common_interests"], ["кино"])
         # 3 (ол маған көмектеседі) + 3 (мен оған) + 1 (ортақ қызығушылық) + 3 (өзара) = 10

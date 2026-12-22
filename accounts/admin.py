@@ -35,7 +35,8 @@ admin.site.unregister(User)
 @admin.register(User)
 class UserAdmin(BaseUserAdmin):
     inlines = [ProfileInline, UserLanguageInline]
-    list_display = ("username", "email", "native_language", "is_active", "is_staff", "date_joined")
+    list_display = ("username", "email", "native_language",
+                    "is_active", "is_staff", "date_joined")
     list_filter = ("is_active", "is_staff", "profile__native_language")
 
     @admin.display(description=_("Ана тілі"))
@@ -46,7 +47,8 @@ class UserAdmin(BaseUserAdmin):
 
 @admin.register(Profile)
 class ProfileAdmin(admin.ModelAdmin):
-    list_display = ("user", "full_name", "native_language", "learning_goal", "country", "is_open_to_chat", "created_at")
+    list_display = ("user", "full_name", "native_language",
+                    "learning_goal", "country", "is_open_to_chat", "created_at")
     list_filter = ("native_language", "is_open_to_chat")
     search_fields = ("user__username", "full_name", "interests", "country")
 
@@ -60,6 +62,7 @@ class UserLanguageAdmin(admin.ModelAdmin):
 
 @admin.register(FriendRequest)
 class FriendRequestAdmin(admin.ModelAdmin):
-    list_display = ("from_user", "to_user", "status", "created_at", "responded_at")
+    list_display = ("from_user", "to_user", "status",
+                    "created_at", "responded_at")
     list_filter = ("status",)
     search_fields = ("from_user__username", "to_user__username")
