@@ -1,0 +1,11 @@
+{% load i18n %}<div class="avatar-edit">
+  {% include "partials/_avatar.html" with u=u size=size %}
+  {% if editable %}
+  <form method="post" action="{% url 'accounts:avatar_update' %}" enctype="multipart/form-data">{% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <label class="avatar-camera" title="{% translate 'Аватарды өзгерту' %}">{% translate 'Фото' %}
+      <input type="file" name="avatar" accept="image/*" hidden data-autosubmit>
+    </label>
+  </form>
+  {% endif %}
+</div>

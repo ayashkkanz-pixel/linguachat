@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load static %}
+{% block title %}{% translate 'Чат:' %} {{ other.profile.display_name }}{% endblock %}
+{% block main_class %}chat-page{% endblock %}
+{% block body_class %}in-conversation{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<div class="chat-layout with-info">
+  {% include "chat/_sidebar.html" %}
+
+  <section class="chat-main" id="chat-root"
+           data-conversation="{{ conversation.pk }}"
+           data-user="{{ user.id }}"
+           data-last-id="{{ last_id }}"
+           data-poll-url="{% url 'chat:messages_json' conversation.pk %}"
+           data-read-url="{% url 'chat:mark_read' conversation.pk %}"
+           data-voice-url="{% url 'chat:send_voice' conversation.pk %}">
+    <header class="chat-head">
+      <a class="back-link" href="{% url 'chat:inbox' %}">{% translate 'Артқа' %}</a>
+      {% include "partials/_avatar.html" with u=other size="md" %}
+      <div class="chat-head-info">
+        <a href="{% url 'accounts:user_detail' other.username %}"><b>{{ other.profile.display_name }}</b></a>
+        <small class="muted"><span class="conn-dot" id="conn-status"></span> <span id="conn-text">{% translate 'қосылуда…' %}</span> <span id="typing" class="typing"></span></small>
+      </div>
+      <button type="button" class="btn btn-light btn-sm call-btn" id="call-btn">{% translate 'Бейне қоңырау' %}</button>
+    </header>
+
+    <button type="button" class="selection-btn" id="selection-btn" hidden>{% translate 'Аудару және түсіндіру' %}</button>
+    <div class="message-list" id="message-list">
+      {% for m in chat_messages %}
+        {% ifchanged m.created_at|date:"Ymd" %}<div class="day-sep" data-day="{{ m.created_at|date:"Y-m-d" }}"><span>{{ m.created_at|date:"d.m.Y" }}</span></div>{% endifchanged %}
+        <div class="msg{% if m.author_id == user.id %} mine{% endif %}" data-id="{{ m.id }}">
+          <div class="bubble">{% if m.audio %}<audio controls preload="metadata" src="{{ m.audio.url }}"></audio><span class="voice-len">{{ m.duration_label }}</span>{% else %}<p>{{ m.text|linebreaksbr }}</p>{% endif %}<span class="time">{{ m.created_at|date:"H:i" }}</span></div>
+        </div>
+      {% empty %}
+        <div class="chat-empty" id="chat-empty">{% translate 'Сөйлесуді бастаңыз! Мысалы: «Hi! Nice to meet you. Сәлем!»' %}</div>
+      {% endfor %}
+    </div>
+
+    <form method="post" class="message-form" id="message-form">
+      {% csrf_token %}
+      <textarea name="text" id="message-input" rows="1" maxlength="2000" placeholder="{% translate 'Хабарлама жазыңыз… (Enter: жіберу, Shift+Enter: жаңа жол)' %}" required></textarea>
+      <button class="btn btn-light voice-btn" type="button" id="voice-btn" aria-pressed="false" hidden>{% translate 'Дауыс' %}</button>
+      <button class="btn btn-primary" type="submit">{% translate 'Жіберу' %}</button>
+    </form>
+  </section>
+
+  <div class="call" id="call-root" data-partner="{{ other.profile.display_name }}" hidden>
+    <div class="call-stage">
+      <div class="call-placeholder">
+        {% include "partials/_avatar.html" with u=other size="xl" %}
+        <b>{{ other.profile.display_name }}</b>
+      </div>
+      <video id="call-remote" class="call-remote" autoplay playsinline></video>
+      <video id="call-local" class="call-local" autoplay playsinline muted hidden></video>
+    </div>
+    <div class="call-bar">
+      <p class="call-status" id="call-status" role="status"></p>
+      <div class="call-buttons" id="call-incoming" hidden>
+        <button type="button" class="btn call-accept" id="call-accept">{% translate 'Қабылдау' %}</button>
+        <button type="button" class="btn call-hangup" id="call-decline">{% translate 'Қабылдамау' %}</button>
+      </div>
+      <div class="call-buttons" id="call-controls" hidden>
+        <button type="button" class="btn call-toggle" id="call-mic" aria-pressed="false">{% translate 'Микрофон' %}</button>
+        <button type="button" class="btn call-toggle" id="call-cam" aria-pressed="false">{% translate 'Камера' %}</button>
+        <button type="button" class="btn call-toggle" id="call-screen" aria-pressed="false">{% translate 'Экранды көрсету' %}</button>
+        <button type="button" class="btn call-hangup" id="call-end">{% translate 'Аяқтау' %}</button>
+      </div>
+    </div>
+  </div>
+
+  <aside class="chat-info">
+    <div class="card">
+      <div class="center">
+        {% include "partials/_avatar.html" with u=other size="xl" %}
+        <h3>{{ other.profile.display_name }}</h3>
+        {% if other.profile.native_language %}<p class="muted small">{% translate 'Ана тілі:' %} {{ other.profile.native_language }}</p>{% endif %}
+        <div>{% for ul in other.user_languages.all %}{% include "partials/_lang_chip.html" %}{% endfor %}</div>
+      </div>
+    </div>
+    <div class="card mt-sm">
+      <h3 class="sub-title">{% translate 'AI сөздік' %}</h3>
+      <p class="muted small">{% translate 'Хабарламадағы кез келген сөзді белгілеңіз (немесе екі рет басыңыз). AI оның аудармасы мен мағынасын көрсетеді.' %}</p>
+      <form class="ai-inline" data-ai-inline>
+        <input class="input" type="text" placeholder="{% translate 'Сөзді жазыңыз…' %}" maxlength="200" required>
+        <button class="btn btn-secondary btn-sm" type="submit">{% translate 'Аудару' %}</button>
+      </form>
+      <a class="small" href="{% url 'learning:words' %}">{% translate 'Менің сөздігім' %}</a>
+    </div>
+  </aside>
+</div>
+{% endblock %}
+{% block scripts %}
+{{ ice_servers|json_script:"ice-servers" }}
+<script type="text/python">
+import chat
+import call
+</script>
+{% endblock %}

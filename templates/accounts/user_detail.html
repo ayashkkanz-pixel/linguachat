@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{{ profile_user.profile.display_name }}{% endblock %}
+{% block content %}
+{% with p=profile_user.profile %}
+<div class="profile-hero card">
+  {% include "partials/_banner.html" with editable=is_self %}
+  <div class="profile-main">
+    {% include "partials/_avatar_edit.html" with u=profile_user size="xxl" editable=is_self %}
+    <div class="profile-info">
+      <h1>{{ p.display_name }}{% if p.age %}<span class="age">, {{ p.age }}</span>{% endif %}</h1>
+      <div class="muted">@{{ profile_user.username }}{% if p.country %} · {{ p.country }}{% endif %}{% if p.occupation %} · {{ p.occupation }}{% endif %}</div>
+      <div class="profile-badges">
+        <span class="status {% if p.is_open_to_chat %}on{% endif %}">{% if p.is_open_to_chat %}{% translate '● Сөйлесуге дайын' %}{% else %}{% translate 'Қазір бос емес' %}{% endif %}</span>
+        <a class="status" href="{% if is_self %}{% url 'accounts:friends' %}{% else %}#friends{% endif %}">{{ friends_count }} {% translate 'дос' %}</a>
+        {% if p.learning_goal %}<span class="status">{{ p.get_learning_goal_display }}</span>{% endif %}
+      </div>
+    </div>
+    <div class="profile-actions">
+      {% if is_self %}
+        <a class="btn btn-primary" href="{% url 'accounts:profile_edit' %}">{% translate 'Профильді өңдеу' %}</a>
+      {% else %}
+        {% include "partials/_friend_button.html" with target=profile_user size="" %}
+        <form method="post" action="{% url 'chat:start' profile_user.username %}">{% csrf_token %}
+          <button class="btn btn-primary" type="submit">{% translate 'Хабарлама жазу' %}</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% if rel == "incoming" %}
+<div class="alert alert-info mt-sm">{{ p.display_name }} {% translate 'сізге достық сұранысын жіберді.' %}</div>
+{% endif %}
+
+<div class="grid grid-2-1 mt">
+  <div>
+    <div class="card">
+      <h2 class="card-title">{% translate 'Тілдері' %}</h2>
+      <dl class="info-list">
+        <dt>{% translate 'Ана тілі' %}</dt>
+        <dd>{% if p.native_language %}<span class="chip chip-native">{{ p.native_language }}</span>{% else %}<span class="muted">{% translate 'көрсетілмеген' %}</span>{% endif %}</dd>
+        <dt>{% translate 'Үйреніп жүрген тілдері' %}</dt>
+        <dd>{% for ul in learning %}{% include "partials/_lang_chip.html" %}{% empty %}<span class="muted">{% translate 'жоқ' %}</span>{% endfor %}</dd>
+        <dt>{% translate 'Еркін сөйлейтін тілдері' %}</dt>
+        <dd>{% for ul in speaks %}{% include "partials/_lang_chip.html" %}{% empty %}<span class="muted">{% translate 'жоқ' %}</span>{% endfor %}</dd>
+      </dl>
+    </div>
+
+    <div class="card mt">
+      <h2 class="card-title">{% translate 'Өзі туралы' %}</h2>
+      {% translate "Әзірге сипаттама жоқ." as no_bio %}<p>{{ p.bio|default:no_bio|linebreaksbr }}</p>
+      {% if p.interests_list %}
+        <h3 class="sub-title">{% translate 'Қызығушылықтары' %}</h3>
+        <div>{% for item in p.interests_list %}<span class="chip">{{ item }}</span>{% endfor %}</div>
+      {% endif %}
+      {% if p.topics_list %}
+        <h3 class="sub-title">{% translate 'Сөйлесуге ұнайтын тақырыптар' %}</h3>
+        <div>{% for item in p.topics_list %}<span class="chip chip-learning">{{ item }}</span>{% endfor %}</div>
+      {% endif %}
+    </div>
+
+    <div class="card mt">
+      <h2 class="card-title">{% translate 'Толық ақпарат' %}</h2>
+      <div class="facts">
+        {% if p.age %}<div class="fact"><div><small>{% translate 'Жасы' %}</small><b>{{ p.age }} {% translate 'жас' %}</b></div></div>{% endif %}
+        {% if p.gender %}<div class="fact"><div><small>{% translate 'Жынысы' %}</small><b>{{ p.get_gender_display }}</b></div></div>{% endif %}
+        {% if p.country %}<div class="fact"><div><small>{% translate 'Ел / қала' %}</small><b>{{ p.country }}</b></div></div>{% endif %}
+        {% if p.occupation %}<div class="fact"><div><small>{% translate 'Оқу / жұмыс' %}</small><b>{{ p.occupation }}</b></div></div>{% endif %}
+        {% if p.learning_goal %}<div class="fact"><div><small>{% translate 'Мақсаты' %}</small><b>{{ p.get_learning_goal_display }}</b></div></div>{% endif %}
+        <div class="fact"><div><small>{% translate 'Сөйлесу форматы' %}</small><b>{{ p.get_chat_style_display }}</b></div></div>
+        {% if p.availability %}<div class="fact"><div><small>{% translate 'Ыңғайлы уақыт' %}</small><b>{{ p.availability }}</b></div></div>{% endif %}
+        <div class="fact"><div><small>{% translate 'Платформада' %}</small><b>{{ profile_user.date_joined|date:"d.m.Y" }}</b></div></div>
+      </div>
+      {% if p.telegram or p.instagram %}
+      <div class="socials">
+        {% if p.telegram %}<a class="btn btn-light btn-sm" href="https://t.me/{{ p.telegram_handle }}" target="_blank" rel="noopener">Telegram</a>{% endif %}
+        {% if p.instagram %}<a class="btn btn-light btn-sm" href="https://instagram.com/{{ p.instagram_handle }}" target="_blank" rel="noopener">Instagram</a>{% endif %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div>
+    {% if match %}
+    <div class="card match-card">
+      <h2 class="card-title">{% translate 'Сәйкестік' %}</h2>
+      {% if match.perfect %}<div class="match-badge">{% translate 'Тамаша тілдік серіктес' %}</div>{% endif %}
+      {% if match.can_help_me %}<p>{% translate 'Сізге көмектесе алады:' %} {% for l in match.can_help_me %}<b>{{ l }}</b>{% if not forloop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+      {% if match.i_can_help %}<p>{% translate 'Сіз оған көмектесе аласыз:' %} {% for l in match.i_can_help %}<b>{{ l }}</b>{% if not forloop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+      {% if match.common_interests %}<p>{% translate 'Ортақ қызығушылықтар:' %} {{ match.common_interests|join:", " }}</p>{% endif %}
+      {% if not match.can_help_me and not match.i_can_help and not match.common_interests %}<p class="muted">{% translate 'Ортақ тілдер әзірге табылмады, бірақ сөйлесіп көруге болады!' %}</p>{% endif %}
+    </div>
+    {% endif %}
+
+    <div class="card mt-sm" id="friends">
+      <h2 class="card-title">{% translate 'Достары' %} <span class="muted">({{ friends_count }})</span></h2>
+      {% if friends %}
+        <div class="friends-grid">
+          {% for f in friends %}
+          <a href="{% url 'accounts:user_detail' f.username %}" class="friend-mini">
+            {% include "partials/_avatar.html" with u=f size="lg" %}
+            <span>{{ f.profile.display_name|truncatechars:14 }}</span>
+          </a>
+          {% endfor %}
+        </div>
+        {% if is_self %}<a class="small" href="{% url 'accounts:friends' %}">{% translate 'Барлық достар' %}</a>{% endif %}
+      {% else %}
+        <p class="muted small">{% translate 'Әзірге достар жоқ.' %}{% if is_self %} <a href="{% url 'accounts:partners' %}">{% translate 'Серіктес табыңыз' %}</a>.{% endif %}</p>
+      {% endif %}
+    </div>
+
+    <div class="card mt-sm">
+      <h2 class="card-title">{% translate 'Статистика' %}</h2>
+      <div class="mini-stats">
+        <div><b>{{ word_count }}</b><span>{% translate 'сақталған сөз' %}</span></div>
+        <div><b>{{ learning|length }}</b><span>{% translate 'үйренетін тіл' %}</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endwith %}
+{% endblock %}

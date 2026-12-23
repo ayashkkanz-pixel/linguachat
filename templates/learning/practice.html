@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load static %}
+{% block title %}{% translate 'Жаттығу' %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% translate 'Жаттығу' %}</h1>
+    <p class="muted">{% translate 'Флэш-карточкалар немесе тест арқылы сөздеріңізді қайталаңыз.' %}</p>
+  </div>
+</div>
+{% include "learning/_tabs.html" %}
+
+{% if not has_words %}
+  <div class="empty-state card">
+    <h3>{% translate 'Сөздік әзірге бос' %}</h3>
+    <p class="muted">{% translate 'Жаттығуды бастау үшін кемінде бір сөз қосыңыз.' %}</p>
+    <a class="btn btn-primary" href="{% url 'learning:words' %}">{% translate 'Сөз қосу' %}</a>
+  </div>
+{% else %}
+<div class="practice" id="practice" data-review-url="{% url 'learning:word_review' 0 %}">
+  <div class="mode-switch">
+    <button type="button" class="active" data-mode="cards">{% translate 'Флэш-карточка' %}</button>
+    <button type="button" data-mode="quiz">{% translate 'Тест' %}</button>
+  </div>
+  <div class="practice-progress"><span id="progress-text"></span><div class="progress"><i id="progress-bar"></i></div></div>
+
+  <div id="cards-mode">
+    <div class="flashcard" id="flashcard" tabindex="0">
+      <div class="flashcard-inner">
+        <div class="face front"><small id="card-lang"></small><h2 id="card-word"></h2><span class="muted">{% translate 'Аударманы көру үшін басыңыз' %}</span></div>
+        <div class="face back"><h2 id="card-translation"></h2><p id="card-example" class="muted"></p></div>
+      </div>
+    </div>
+    <div class="btn-row center">
+      <button class="btn btn-light" type="button" id="btn-unknown">{% translate 'Тағы қайталаймын' %}</button>
+      <button class="btn btn-primary" type="button" id="btn-known">{% translate 'Білемін' %}</button>
+    </div>
+  </div>
+
+  <div id="quiz-mode" hidden>
+    <div class="card quiz-card">
+      <small id="quiz-lang" class="muted"></small>
+      <h2 id="quiz-word"></h2>
+      <div class="quiz-options" id="quiz-options"></div>
+      <p id="quiz-feedback" class="quiz-feedback"></p>
+      <button class="btn btn-primary" type="button" id="quiz-next" hidden>{% translate 'Келесі' %}</button>
+    </div>
+  </div>
+
+  <div id="finish" class="empty-state card" hidden>
+    <h3>{% translate 'Жарайсыз!' %}</h3>
+    <p id="finish-text" class="muted"></p>
+    <div class="btn-row center">
+      <a class="btn btn-primary" href="{% url 'learning:practice' %}">{% translate 'Қайтадан' %}</a>
+      <a class="btn btn-light" href="{% url 'learning:words' %}">{% translate 'Сөздікке оралу' %}</a>
+    </div>
+  </div>
+</div>
+{{ cards|json_script:"cards-data" }}
+{{ translations|json_script:"translations-data" }}
+{% endif %}
+{% endblock %}
+{% block scripts %}<script type="text/python">import practice</script>{% endblock %}

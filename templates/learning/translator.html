@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load static %}
+{% block title %}{% translate 'AI аудармашы' %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% translate 'AI аудармашы' %}</h1>
+    <p class="muted">{% translate 'Кез келген сөз немесе тіркестің аудармасын, мағынасын, транскрипциясын және мысалдарын алыңыз.' %}</p>
+  </div>
+  <span class="chip chip-big">{% if ai_provider %}{{ ai_provider }} + Google Translate{% else %}Google Translate{% endif %}</span>
+</div>
+{% include "learning/_tabs.html" %}
+
+<div class="translator card">
+  <form id="translator-form" class="translator-form">
+    <div class="translator-langs">
+      <select class="input" name="source" id="tr-source">
+        <option value="auto">{% translate 'Тілді автоматты анықтау' %}</option>
+        {% for lang in languages %}<option value="{{ lang.code }}">{{ lang }}</option>{% endfor %}
+      </select>
+      <button type="button" class="icon-btn swap" id="tr-swap" title="{% translate 'Ауыстыру' %}">⇄</button>
+      <select class="input" name="target" id="tr-target">
+        {% for lang in languages %}<option value="{{ lang.code }}" {% if lang.code == default_target %}selected{% endif %}>{{ lang }}</option>{% endfor %}
+      </select>
+    </div>
+    <textarea class="input" id="tr-text" rows="3" maxlength="200" placeholder="{% translate 'Мысалы: breathtaking, look forward to, Fernweh, 사랑…' %}" required></textarea>
+    <div class="translator-actions">
+      <div class="quick-words">
+        <span class="muted small">{% translate 'Мысал:' %}</span>
+        <button type="button" class="chip" data-quick="breathtaking">breathtaking</button>
+        <button type="button" class="chip" data-quick="look forward to">look forward to</button>
+        <button type="button" class="chip" data-quick="Fernweh">Fernweh</button>
+        <button type="button" class="chip" data-quick="serendipity">serendipity</button>
+      </div>
+      <button class="btn btn-primary" type="submit">{% translate 'Аудару және түсіндіру' %}</button>
+    </div>
+  </form>
+</div>
+
+<div id="translator-result" class="mt-sm"></div>
+<div id="translator-history" class="history"></div>
+{% endblock %}
+{% block scripts %}<script type="text/python">import translator</script>{% endblock %}

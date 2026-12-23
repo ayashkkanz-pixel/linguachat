@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load static %}
+{% block title %}{% translate "Сөздік" %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% translate "Сөздік" %}</h1>
+    <p class="muted">{% translate 'Жаңа сөздерді сақтап, жеке сөздік жасаңыз және оларды жаттығу арқылы қайталаңыз.' %}</p>
+  </div>
+  <a class="btn btn-primary" href="{% url 'learning:practice' %}">{% translate 'Жаттығуды бастау' %}</a>
+</div>
+{% include "learning/_tabs.html" %}
+
+<div class="stat-row">
+  <div class="stat card"><b>{{ stats.total }}</b><span>{% translate 'Барлық сөз' %}</span></div>
+  <div class="stat card"><b>{{ stats.learned }}</b><span>{% translate 'Үйренілген' %}</span></div>
+  <div class="stat card"><b>{{ stats.new }}</b><span>{% translate 'Қайталау керек' %}</span></div>
+  <div class="stat card">
+    <b>{{ stats.percent }}%</b><span>{% translate 'Прогресс' %}</span>
+    <div class="progress"><i style="width: {{ stats.percent }}%"></i></div>
+  </div>
+</div>
+
+<div class="grid grid-1-2">
+  <div>
+    <div class="card">
+      <h2 class="card-title">{% translate 'Жаңа сөз қосу' %}</h2>
+      <p class="muted small">{% blocktranslate %}Сөзді жазып, <b>AI</b> батырмасын басыңыз. Аудармасы, мағынасы және мысалдар өзі толтырылады{% endblocktranslate %}{% if ai_provider %} ({{ ai_provider }} + Google Translate){% else %} (Google Translate){% endif %}.</p>
+      {% url 'learning:word_add' as add_url %}
+      {% translate "+ Сөздікке қосу" as add_label %}{% include "learning/_word_form.html" with action=add_url submit_label=add_label %}
+    </div>
+    {% if by_language %}
+    <div class="card mt-sm">
+      <h2 class="card-title">{% translate 'Тілдер бойынша' %}</h2>
+      <ul class="by-lang">
+        {% for row in by_language %}
+        <li>
+          {% translate "Тіл көрсетілмеген" as no_lang %}<span>{% if row.language__name %}{% translate row.language__name %}{% else %}{{ no_lang }}{% endif %}</span>
+          <span class="muted">{{ row.learned }}/{{ row.total }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <form method="get" class="word-filter">
+      <input class="input" type="search" name="q" value="{{ filters.q }}" placeholder="{% translate 'Сөз іздеу…' %}">
+      <select class="input" name="language">
+        <option value="">{% translate 'Барлық тілдер' %}</option>
+        {% for row in by_language %}{% if row.language__id %}<option value="{{ row.language__id }}" {% if filters.language == row.language__id|stringformat:"s" %}selected{% endif %}>{% translate row.language__name %}</option>{% endif %}{% endfor %}
+      </select>
+      <select class="input" name="status">
+        <option value="">{% translate 'Барлығы' %}</option>
+        <option value="new" {% if filters.status == "new" %}selected{% endif %}>{% translate 'Жаңа' %}</option>
+        <option value="learned" {% if filters.status == "learned" %}selected{% endif %}>{% translate 'Үйренілген' %}</option>
+      </select>
+      <button class="btn btn-light" type="submit">{% translate 'Сүзу' %}</button>
+    </form>
+
+    <table class="word-table">
+      <thead><tr><th>{% translate 'Сөз' %}</th><th>{% translate 'Аудармасы' %}</th><th>{% translate 'Тіл' %}</th><th>{% translate 'Күйі' %}</th><th></th></tr></thead>
+      <tbody>
+      {% for w in words %}
+        <tr class="{% if w.is_learned %}learned{% endif %}">
+          <td>
+            <b>{{ w.word }}</b>{% if w.transcription %} <span class="muted small">{{ w.transcription }}</span>{% endif %}
+            <button type="button" class="speak-btn" data-speak-word="{{ w.word }}" data-lang="{{ w.language.code }}" title="{% translate 'Тыңдау' %}">{% translate 'Тыңдау' %}</button>
+            {% if w.examples %}
+              <details class="word-details"><summary>{% translate 'Мысалдар (' %}{{ w.examples|length }})</summary>
+                <ul>{% for ex in w.examples %}<li>{{ ex.text }}{% if ex.translation %}<small>{{ ex.translation }}</small>{% endif %}</li>{% endfor %}</ul>
+              </details>
+            {% elif w.example %}<div class="example">{{ w.example }}</div>{% endif %}
+          </td>
+          <td>{{ w.translation }}{% if w.meaning %}<div class="example">{{ w.meaning|truncatechars:120 }}</div>{% endif %}</td>
+          <td>{{ w.language.label|default:"" }}</td>
+          <td>
+            <form method="post" action="{% url 'learning:word_toggle' w.pk %}">{% csrf_token %}
+              <input type="hidden" name="next" value="{{ request.get_full_path }}">
+              <button type="submit" class="status-btn {% if w.is_learned %}done{% endif %}">{% if w.is_learned %}{% translate 'Үйрендім' %}{% else %}{% translate 'Жаңа' %}{% endif %}</button>
+            </form>
+          </td>
+          <td class="row-actions">
+            <a class="btn btn-ghost btn-sm" href="{% url 'learning:word_edit' w.pk %}">{% translate 'Өңдеу' %}</a>
+            <form method="post" action="{% url 'learning:word_delete' w.pk %}" data-confirm="{% translate 'Өшіру керек пе?' %}">{% csrf_token %}
+              <input type="hidden" name="next" value="{{ request.get_full_path }}">
+              <button class="btn btn-ghost btn-sm" type="submit">{% translate 'Өшіру' %}</button>
+            </form>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" class="empty">{% translate 'Сөздік бос. Чатта немесе осы беттегі форма арқылы сөз қосыңыз.' %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script type="text/python">import learning</script>{% endblock %}

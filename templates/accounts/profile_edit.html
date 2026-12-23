@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate 'Профильді өңдеу' %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% translate 'Жеке профиль' %}</h1>
+    <p class="muted">{% translate 'Баннер, аватар, тілдер және өзіңіз туралы толық ақпаратты толтырыңыз.' %}</p>
+  </div>
+  <a class="btn btn-light" href="{% url 'accounts:user_detail' user.username %}">{% translate 'Профильді көру' %}</a>
+</div>
+
+{% with p=user.profile %}
+<div class="profile-hero card">
+  {% include "partials/_banner.html" with editable=True %}
+  <div class="profile-main">
+    {% include "partials/_avatar_edit.html" with u=user size="xxl" editable=True %}
+    <div class="profile-info">
+      <h1>{{ p.display_name }}</h1>
+      <div class="muted">@{{ user.username }} · {{ user.email }}</div>
+    </div>
+    {% if p.avatar %}
+    <div class="profile-actions">
+      <form method="post" action="{% url 'accounts:avatar_update' %}">{% csrf_token %}
+        <input type="hidden" name="remove" value="1"><input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button class="btn btn-ghost btn-sm" type="submit">{% translate 'Аватарды өшіру' %}</button>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endwith %}
+
+<div class="grid grid-2-1 mt">
+  <div class="card">
+    <form method="post" enctype="multipart/form-data" class="form" novalidate>
+      {% csrf_token %}
+      {% include "partials/_form_errors.html" %}
+
+      <h2 class="card-title">{% translate 'Негізгі ақпарат' %}</h2>
+      <div class="form-grid">
+        {% include "partials/_field.html" with field=form.full_name %}
+        {% include "partials/_field.html" with field=form.country %}
+        {% include "partials/_field.html" with field=form.birth_date %}
+        {% include "partials/_field.html" with field=form.gender %}
+        {% include "partials/_field.html" with field=form.occupation %}
+        {% include "partials/_field.html" with field=form.avatar %}
+      </div>
+
+      <h2 class="card-title mt-sm">{% translate 'Тіл үйрену' %}</h2>
+      <div class="form-grid">
+        {% include "partials/_field.html" with field=form.native_language %}
+        {% include "partials/_field.html" with field=form.learning_goal %}
+        {% include "partials/_field.html" with field=form.chat_style %}
+        {% include "partials/_field.html" with field=form.availability %}
+      </div>
+
+      <h2 class="card-title mt-sm">{% translate 'Өзім туралы' %}</h2>
+      {% include "partials/_field.html" with field=form.bio %}
+      <div class="form-grid">
+        {% include "partials/_field.html" with field=form.interests %}
+        {% include "partials/_field.html" with field=form.favorite_topics %}
+      </div>
+
+      <h2 class="card-title mt-sm">{% translate 'Әлеуметтік желілер' %}</h2>
+      <div class="form-grid">
+        {% include "partials/_field.html" with field=form.telegram %}
+        {% include "partials/_field.html" with field=form.instagram %}
+      </div>
+      {% include "partials/_field.html" with field=form.is_open_to_chat %}
+      <button class="btn btn-primary" type="submit">{% translate 'Сақтау' %}</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">{% translate 'Менің тілдерім' %}</h2>
+    {% if user.profile.native_language %}
+      <div class="native-line">{% translate 'Ана тілі:' %} <span class="chip chip-native">{{ user.profile.native_language }}</span></div>
+    {% endif %}
+    <ul class="lang-list">
+      {% for ul in user_languages %}
+        <li>
+          <div>
+            <b>{{ ul.language.label }}</b>
+            <small class="muted">{{ ul.get_kind_display }}{% if ul.is_learning and ul.level %} · {{ ul.get_level_display }}{% endif %}</small>
+          </div>
+          <form method="post" action="{% url 'accounts:language_delete' ul.pk %}">{% csrf_token %}
+            <button class="btn btn-ghost btn-sm" type="submit">{% translate 'Өшіру' %}</button>
+          </form>
+        </li>
+      {% empty %}
+        <li class="empty">{% translate 'Әзірге тіл қосылмаған. Үйреніп жүрген тіліңізді қосыңыз' %} </li>
+      {% endfor %}
+    </ul>
+    <h3 class="sub-title">{% translate 'Тіл қосу' %}</h3>
+    <form method="post" action="{% url 'accounts:language_add' %}" class="form">
+      {% csrf_token %}
+      {% include "partials/_field.html" with field=language_form.language %}
+      <div class="form-grid">
+        {% include "partials/_field.html" with field=language_form.kind %}
+        <div data-level-field data-kind-id="{{ language_form.kind.id_for_label }}">{% include "partials/_field.html" with field=language_form.level %}</div>
+      </div>
+      <button class="btn btn-secondary btn-block" type="submit">{% translate '+ Қосу' %}</button>
+    </form>
+    <p class="hint">{% translate 'Деңгейлер: A1, A2: бастауыш; B1, B2: орта; C1, C2: жоғары.' %}</p>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script type="text/python">import profile_edit</script>{% endblock %}

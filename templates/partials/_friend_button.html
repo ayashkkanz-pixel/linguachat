@@ -1,0 +1,25 @@
+{% load i18n %}{% if rel == "friends" %}
+  <form method="post" action="{% url 'accounts:friend_remove' target.username %}" data-confirm="{% translate 'Достар тізімінен алып тастау керек пе?' %}">{% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <button class="btn btn-light {{ size }} friend-btn is-friend" type="submit" title="{% translate 'Достар тізімінен алу' %}"><span class="on">{% translate 'Достар' %}</span><span class="off">{% translate 'Алып тастау' %}</span></button>
+  </form>
+{% elif rel == "outgoing" %}
+  <form method="post" action="{% url 'accounts:friend_cancel' rel_req.pk %}">{% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <button class="btn btn-light {{ size }} friend-btn" type="submit" title="{% translate 'Сұранысты қайтару' %}"><span class="on">{% translate 'Сұраныс жіберілді' %}</span><span class="off">{% translate 'Қайтару' %}</span></button>
+  </form>
+{% elif rel == "incoming" %}
+  <form method="post" action="{% url 'accounts:friend_accept' rel_req.pk %}">{% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <button class="btn btn-secondary {{ size }}" type="submit">{% translate 'Қабылдау' %}</button>
+  </form>
+  <form method="post" action="{% url 'accounts:friend_decline' rel_req.pk %}">{% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <button class="btn btn-ghost {{ size }}" type="submit">{% translate 'Бас тарту' %}</button>
+  </form>
+{% elif rel == "none" %}
+  <form method="post" action="{% url 'accounts:friend_send' target.username %}">{% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <button class="btn btn-light {{ size }}" type="submit">{% translate 'Дос болу' %}</button>
+  </form>
+{% endif %}

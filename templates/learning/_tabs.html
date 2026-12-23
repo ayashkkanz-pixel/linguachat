@@ -1,0 +1,5 @@
+{% load i18n %}<div class="tabs">
+  <a href="{% url 'learning:words' %}" class="{% if request.resolver_match.url_name == 'words' %}active{% endif %}">{% translate 'Менің сөздігім' %}</a>
+  <a href="{% url 'learning:translator' %}" class="{% if request.resolver_match.url_name == 'translator' %}active{% endif %}">{% translate 'AI аудармашы' %}</a>
+  <a href="{% url 'learning:practice' %}" class="{% if request.resolver_match.url_name == 'practice' %}active{% endif %}">{% translate 'Жаттығу' %}</a>
+</div>

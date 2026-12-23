@@ -1,0 +1,113 @@
+{% load static i18n %}
+<!DOCTYPE html>
+{% get_current_language as LANG %}{% get_available_languages as LANGS %}
+<html lang="{{ LANG }}">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}LinguaChat{% endblock %} · LinguaChat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="{% static 'img/logo.svg' %}" type="image/svg+xml">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=19">
+    {% block head %}{% endblock %}
+</head>
+
+<body class="{% block body_class %}{% endblock %}" data-i18n-url="{% url 'json-catalog' %}" {% if user.is_authenticated
+    %} data-ai-url="{% url 'learning:ai_lookup' %}" data-word-add-url="{% url 'learning:word_add' %}" {% endif %}>
+    {% with ns=request.resolver_match.namespace un=request.resolver_match.url_name %}
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a class="brand" href="{% url 'core:home' %}">
+                <img src="{% static 'img/logo.svg' %}" alt="" width="34" height="34">
+                <span>LinguaChat</span>
+            </a>
+            <button class="nav-toggle" type="button" data-nav-toggle>{% translate "Мәзір" %}</button>
+            <nav class="nav-links" data-nav>
+                <a href="{% url 'core:home' %}" class="{% if ns == 'core' %}active{% endif %}">{% translate "Басты бет"
+                    %}</a>
+                {% if user.is_authenticated %}
+                <a href="{% url 'accounts:partners' %}" class="{% if un == 'partners' %}active{% endif %}">{% translate
+                    "Серіктес іздеу" %}</a>
+                <a href="{% url 'accounts:friends' %}" class="{% if un == 'friends' %}active{% endif %}">{% translate
+                    "Достар" %}{% if friend_requests_total %} <span class="badge">{{ friend_requests_total }}</span>{%
+                    endif %}</a>
+                <a href="{% url 'chat:inbox' %}" class="{% if ns == 'chat' %}active{% endif %}">{% translate
+                    "Хабарламалар" %}{% if unread_total %} <span class="badge">{{ unread_total }}</span>{% endif %}</a>
+                <a href="{% url 'learning:words' %}" class="{% if ns == 'learning' %}active{% endif %}">{% translate
+                    "Сөздік" %}</a>
+                <a href="{% url 'accounts:profile' %}"
+                    class="{% if un == 'user_detail' or un == 'profile_edit' %}active{% endif %}">{% translate "Профиль"
+                    %}</a>
+                {% endif %}
+                <details class="lang-menu" data-lang-menu>
+                    <summary aria-label="{% translate 'Тіл' %}">{% if LANG == "kk" %}ҚАЗ{% elif LANG == "ru" %}РУС{%
+                        else %}ENG{% endif %}</summary>
+                    <form action="{% url 'set_language' %}" method="post">{% csrf_token %}
+                        <input name="next" type="hidden" value="{{ request.get_full_path }}">
+                        {% for code, name in LANGS %}
+                        <button type="submit" name="language" value="{{ code }}"
+                            class="{% if code == LANG %}on{% endif %}" lang="{{ code }}">{% if code == "kk" %}Қазақша{%
+                            elif code == "ru" %}Русский{% else %}English{% endif %}</button>
+                        {% endfor %}
+                    </form>
+                </details>
+                {% if user.is_authenticated %}
+                <div class="nav-user">
+                    {% include "partials/_avatar.html" with u=user size="sm" %}
+                    {% if user.is_staff %}<a class="nav-admin" href="{% url 'admin:index' %}">{% translate "Әкімші"
+                        %}</a>{% endif %}
+                    <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button
+                            class="btn btn-ghost btn-sm" type="submit">{% translate "Шығу" %}</button></form>
+                </div>
+                {% else %}
+                <a href="{% url 'accounts:login' %}" class="btn btn-outline btn-sm">{% translate "Кіру" %}</a>
+                <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-sm">{% translate "Тіркелу" %}</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+    {% endwith %}
+
+    {% if messages %}
+    <div class="container toasts">
+        {% for message in messages %}
+        <div class="toast toast-{{ message.tags }}" data-toast>{{ message }}<button type="button" data-close
+                aria-label="{% translate 'Жабу' %}">×</button></div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <main class="{% block main_class %}container page{% endblock %}">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% block footer %}
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span>© 2026 LinguaChat. {% translate "Тілдік серіктестер платформасы" %}</span>
+            <nav class="footer-links"><a href="{% url 'core:terms' %}">{% translate "Пайдалану шарттары" %}</a><a
+                    href="{% url 'core:privacy' %}">{% translate "Құпиялылық саясаты" %}</a><a
+                    href="{% url 'admin:index' %}">{% translate "Әкімші панелі" %}</a></nav>
+        </div>
+    </footer>
+    {% endblock %}
+
+    {% if user.is_authenticated %}
+    {% include "partials/_ai_dialog.html" %}
+    <button type="button" class="ai-fab" data-ai-open
+        title="{% translate 'AI сөздік: сөздің аудармасы мен мағынасы' %}"><span>{% translate "AI сөздік"
+            %}</span></button>
+    {% endif %}
+    {% csrf_token %}
+    <brython-options pythonpath="{% static 'py' %}"></brython-options>
+    <script src="{% static 'brython/brython.js' %}"></script>
+    <script type="text/python">import main</script>
+    {% if user.is_authenticated %}
+    <script type="text/python">import ai</script>{% endif %}
+    {% block scripts %}{% endblock %}
+</body>
+
+</html>

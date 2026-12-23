@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate 'Достар' %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% translate "Достар" %}</h1>
+    <p class="muted">{% translate 'Достарыңыз және достық сұраныстары.' %}</p>
+  </div>
+  <a class="btn btn-primary" href="{% url 'accounts:partners' %}">{% translate 'Жаңа достар табу' %}</a>
+</div>
+
+<div class="tabs">
+  <a href="?tab=friends" class="{% if tab == 'friends' %}active{% endif %}">{% translate 'Достар (' %}{{ friends|length }})</a>
+  <a href="?tab=requests" class="{% if tab == 'requests' %}active{% endif %}">{% translate 'Келген сұраныстар' %}{% if incoming %} <span class="badge">{{ incoming|length }}</span>{% endif %}</a>
+  <a href="?tab=sent" class="{% if tab == 'sent' %}active{% endif %}">{% translate 'Жіберілген (' %}{{ outgoing|length }})</a>
+</div>
+
+{% if tab == "requests" %}
+  <div class="grid grid-3">
+    {% for req in incoming %}
+    {% with u=req.from_user %}
+    <article class="card person-card">
+      {% include "partials/_avatar.html" with u=u size="xl" %}
+      <h3><a href="{% url 'accounts:user_detail' u.username %}">{{ u.profile.display_name }}</a></h3>
+      <small class="muted">{% if u.profile.native_language %}{{ u.profile.native_language }} · {% endif %}{{ req.created_at|timesince }} {% translate 'бұрын' %}</small>
+      <div class="btn-row center mt-sm">
+        <form method="post" action="{% url 'accounts:friend_accept' req.pk %}">{% csrf_token %}<button class="btn btn-primary btn-sm" type="submit">{% translate 'Қабылдау' %}</button></form>
+        <form method="post" action="{% url 'accounts:friend_decline' req.pk %}">{% csrf_token %}<button class="btn btn-ghost btn-sm" type="submit">{% translate 'Бас тарту' %}</button></form>
+      </div>
+    </article>
+    {% endwith %}
+    {% empty %}
+    <div class="empty-state card"><h3>{% translate 'Жаңа сұраныстар жоқ' %}</h3></div>
+    {% endfor %}
+  </div>
+
+{% elif tab == "sent" %}
+  <div class="grid grid-3">
+    {% for req in outgoing %}
+    {% with u=req.to_user %}
+    <article class="card person-card">
+      {% include "partials/_avatar.html" with u=u size="xl" %}
+      <h3><a href="{% url 'accounts:user_detail' u.username %}">{{ u.profile.display_name }}</a></h3>
+      <small class="muted">{% translate 'Жауап күтілуде ·' %} {{ req.created_at|timesince }} {% translate 'бұрын' %}</small>
+      <form method="post" action="{% url 'accounts:friend_cancel' req.pk %}" class="mt-sm">{% csrf_token %}<button class="btn btn-light btn-sm" type="submit">{% translate 'Сұранысты қайтару' %}</button></form>
+    </article>
+    {% endwith %}
+    {% empty %}
+    <div class="empty-state card"><h3>{% translate 'Жіберілген сұраныстар жоқ' %}</h3></div>
+    {% endfor %}
+  </div>
+
+{% else %}
+  <div class="grid grid-3">
+    {% for u in friends %}
+    <article class="card person-card">
+      {% include "partials/_avatar.html" with u=u size="xl" %}
+      <h3><a href="{% url 'accounts:user_detail' u.username %}">{{ u.profile.display_name }}</a></h3>
+      <small class="muted">{% if u.profile.country %}{{ u.profile.country }}{% endif %}</small>
+      <div>{% if u.profile.native_language %}<span class="chip chip-native">{{ u.profile.native_language }}</span>{% endif %}{% for ul in u.user_languages.all %}{% if ul.is_learning %}{% include "partials/_lang_chip.html" %}{% endif %}{% endfor %}</div>
+      <div class="btn-row center mt-sm">
+        <form method="post" action="{% url 'chat:start' u.username %}">{% csrf_token %}<button class="btn btn-primary btn-sm" type="submit">{% translate 'Жазу' %}</button></form>
+        <a class="btn btn-light btn-sm" href="{% url 'accounts:user_detail' u.username %}">{% translate 'Профиль' %}</a>
+      </div>
+    </article>
+    {% empty %}
+    <div class="empty-state card">
+      <h3>{% translate 'Әзірге достар жоқ' %}</h3>
+      <p class="muted">{% translate 'Серіктес іздеу бетінен адамдарға «Дос болу» сұранысын жіберіңіз.' %}</p>
+      <a class="btn btn-primary" href="{% url 'accounts:partners' %}">{% translate 'Серіктес іздеу' %}</a>
+    </div>
+    {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}

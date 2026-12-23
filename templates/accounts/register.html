@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate 'Тіркелу' %}{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="card auth-card">
+    <h1>{% translate 'Тіркелу' %}</h1>
+    <p class="muted">{% translate 'LinguaChat-қа қосылып, тілдік серіктес тап.' %}</p>
+    <form method="post" novalidate class="form">
+      {% csrf_token %}
+      {% include "partials/_form_errors.html" %}
+      {% for field in form %}{% include "partials/_field.html" %}{% endfor %}
+      <p class="hint">{% url 'core:terms' as terms_url %}{% url 'core:privacy' as privacy_url %}{% blocktranslate %}«Аккаунт ашу» батырмасын басу арқылы сіз <a href="{{ terms_url }}">пайдалану шарттарымен</a> келісесіз және <a href="{{ privacy_url }}">құпиялылық саясатымен</a> таныстыңыз.{% endblocktranslate %}</p>
+      <button class="btn btn-primary btn-block" type="submit">{% translate 'Аккаунт ашу' %}</button>
+    </form>
+    <p class="auth-switch">{% translate 'Аккаунтыңыз бар ма?' %} <a href="{% url 'accounts:login' %}">{% translate 'Кіру' %}</a></p>
+  </div>
+</div>
+{% endblock %}

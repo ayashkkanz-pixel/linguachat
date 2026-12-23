@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Хабарламалар" %}{% endblock %}
+{% block main_class %}chat-page{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<div class="chat-layout">
+  {% include "chat/_sidebar.html" %}
+  <section class="chat-main chat-placeholder">
+    <div class="empty-state">
+      <h3>{% translate 'Чатты таңдаңыз' %}</h3>
+      <p class="muted">{% translate 'Сол жақтағы тізімнен сөйлесуді ашыңыз немесе жаңа тілдік серіктес табыңыз.' %}</p>
+      <a class="btn btn-primary" href="{% url 'accounts:partners' %}">{% translate 'Серіктес іздеу' %}</a>
+    </div>
+  </section>
+</div>
+{% endblock %}

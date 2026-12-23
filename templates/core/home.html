@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load static %}
+{% block title %}{% translate 'Басты бет' %}{% endblock %}
+{% block main_class %}{% endblock %}
+{% block content %}
+<section class="hero">
+  <svg class="deco deco-wave" viewBox="0 0 400 60" aria-hidden="true"><path d="M0 30 Q 25 0 50 30 T 100 30 T 150 30 T 200 30 T 250 30 T 300 30 T 350 30 T 400 30" /></svg>
+  <div class="container hero-inner">
+    <div class="hero-device" aria-hidden="true">
+      {% if people %}{% with p=people.3|default:people.0 %}<img class="hero-bigphoto" src="{{ p.profile.avatar.url }}" alt="">{% endwith %}{% endif %}
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-bar"><b>{% translate 'Қауымдастық' %}</b></div>
+          <div class="phone-tabs"><span class="on">{% translate 'Барлығы' %}</span><span>{% translate 'Жақын' %}</span></div>
+          <div class="phone-search">{% translate 'Аты немесе тілі бойынша іздеу' %}</div>
+          <ul class="phone-list">
+            {% for u in people|slice:":4" %}
+            <li>
+              <img src="{{ u.profile.avatar.url }}" alt="">
+              <div>
+                <b>{{ u.profile.display_name }}</b>
+                <p>{{ u.profile.bio|truncatechars:46 }}</p>
+                <small>{% include "partials/_flag.html" with lang=u.profile.native_language %}{% if u.top_lang %} {% translate 'үйренеді:' %} {{ u.top_lang.language.short }}{% endif %}</small>
+              </div>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="hero-text">
+      <h1>{% translate 'Тілді тірі адамдармен үйрен' %}</h1>
+      <p class="lead">{% translate 'Сен үйренетін тілде сөйлейтін, ал сенің тіліңді үйренгісі келетін адамды тап.' %}</p>
+      <form class="hero-form" method="get" action="{% url 'accounts:partners' %}">
+        <label class="sr-only" for="hero-lang">{% translate 'Қай тілді үйренесің?' %}</label>
+        <select id="hero-lang" name="language" class="input">
+          {% for lang in languages %}<option value="{{ lang.pk }}"{% if lang.code == "en" %} selected{% endif %}>{{ lang.label }}</option>{% endfor %}
+        </select>
+        <button class="btn btn-dark" type="submit">{% translate 'Серіктес табу' %}</button>
+      </form>
+      <p class="hero-note">{% blocktranslate with users=stats.users langs=stats.languages %}{{ users }} қатысушы · {{ langs }} тіл · тегін{% endblocktranslate %}</p>
+    </div>
+  </div>
+</section>
+
+{% if languages %}
+<section class="langs-strip">
+  <div class="container">
+    <h2 class="center-title">{% translate 'Мен үйренгім келеді…' %}</h2>
+    <div class="lang-row">
+      {% for lang in languages|slice:":9" %}
+      <a class="lang-item" href="{% url 'accounts:partners' %}?language={{ lang.pk }}">
+        {% include "partials/_flag.html" %}
+        <span>{{ lang.short }}</span>
+      </a>
+      {% endfor %}
+      <a class="lang-item lang-more" href="{% url 'accounts:partners' %}"><span class="flag-more">+{{ languages|length|add:"-9" }}</span><span>{% translate 'басқа' %}</span></a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if people|length >= 2 %}
+<section class="container block">
+  <h2 class="center-title">{% translate 'LinguaChat деген не?' %}</h2>
+  <p class="center-sub">{% translate 'Әр тілдің иесі бір-бірінен үйренетін орын. Жазысасың, бір-біріңнің қатеңді түзетесің, жаңа сөздерді сөздікке сақтайсың.' %}</p>
+  <div class="stories">
+    {% for u in people|slice:":2" %}
+    <figure class="story">
+      <img src="{{ u.profile.avatar.url }}" alt="{{ u.profile.display_name }}">
+      <figcaption>
+        <b>{{ u.profile.display_name }}.</b>{% if u.profile.native_language %} {% translate 'Ана тілі:' %} {{ u.profile.native_language.short }}.{% endif %}
+        {% if u.learning %}{% translate 'Үйреніп жүргені:' %} {% for l in u.learning %}{{ l.short }}{% if not forloop.last %}, {% endif %}{% endfor %}.{% endif %}
+      </figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+  <p class="stories-join">{% blocktranslate with a=people.0.profile.display_name b=people.1.profile.display_name %}{{ a }} мен {{ b }} <b>LinguaChat-та</b> танысты.{% endblocktranslate %}</p>
+</section>
+{% endif %}
+
+<section class="container block" id="how">
+  <h2 class="center-title">{% translate 'Бұл қалай жұмыс істейді?' %}</h2>
+  <div class="how-demo">
+    <div class="phone phone-chat" aria-hidden="true">
+      <div class="phone-screen">
+        {% with a=people.0 b=people.1 %}
+        <div class="phone-bar chat-bar">{% if b %}<img src="{{ b.profile.avatar.url }}" alt=""><b>{{ b.profile.display_name }}</b>{% endif %}</div>
+        <div class="phone-msgs">
+          <p class="pm them">Hi! How do you say “travel” in Kazakh?</p>
+          <p class="pm me">{% translate 'Саяхат. Ал “кітап” ағылшынша қалай?' %}</p>
+          <p class="pm them">Book! I has many books at home.</p>
+          <p class="pm me">{% blocktranslate %}Дұрысы: I <u>have</u> many books.{% endblocktranslate %}</p>
+          <p class="pm them">Thanks for the correction!</p>
+        </div>
+        <div class="phone-input">{% translate 'Хабарлама жазу…' %}</div>
+        {% endwith %}
+      </div>
+    </div>
+    <ol class="how-list">
+      <li><span class="how-num">01</span><div><h3>{% translate 'Хабарлама жаз' %}</h3><p>{% translate 'Чат бетті жаңартпай жұмыс істейді. Серіктесің жазып жатқанын көресің.' %}</p></div></li>
+      <li><span class="how-num">02</span><div><h3>{% translate 'Қатені түзет' %}</h3><p>{% translate 'Серіктесіңнің сөйлемін дұрыстап, қайтадан жібер. Ол қай жерде қателескенін бірден көреді.' %}</p></div></li>
+      <li><span class="how-num">03</span><div><h3>{% translate 'Сөзді аудар' %}</h3><p>{% translate 'Хабарламадағы таныс емес сөзді белгіле. AI сөздік аудармасын, мағынасын және мысалдарын көрсетеді.' %}</p></div></li>
+      <li><span class="how-num">04</span><div><h3>{% translate 'Сөздікке сақта' %}</h3><p>{% translate 'Жаңа сөздер жеке сөздігіңе түседі. Кейін оларды карточкамен және тестпен қайталайсың.' %}</p></div></li>
+    </ol>
+  </div>
+</section>
+
+{% if people %}
+<section class="container block">
+  <h2 class="center-title">{% translate 'Қазір сөйлесуге дайын' %}</h2>
+  <div class="mates">
+    {% for u in people %}
+    <a class="mate" href="{% if user.is_authenticated %}{% url 'accounts:user_detail' u.username %}{% else %}{% url 'accounts:register' %}{% endif %}">
+      <img src="{{ u.profile.avatar.url }}" alt="">
+      <b>{{ u.profile.display_name }}</b>
+      <small>{% include "partials/_flag.html" with lang=u.profile.native_language %}{% if u.top_lang %} {{ u.top_lang.language.short }}, {{ u.top_lang.level }}{% endif %}</small>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="cta-band">
+  <div class="container cta-inner">
+    <h2>{% translate 'Серіктесіңді бүгін тап' %}</h2>
+    <a class="btn btn-white btn-lg" href="{% if user.is_authenticated %}{% url 'accounts:partners' %}{% else %}{% url 'accounts:register' %}{% endif %}">{% if user.is_authenticated %}{% translate 'Серіктес табу' %}{% else %}{% translate 'Тіркелу' %}{% endif %}</a>
+  </div>
+</section>
+{% endblock %}

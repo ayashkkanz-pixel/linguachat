@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate 'Серіктес іздеу' %}{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{% translate 'Тілдік серіктестерді іздеу' %}</h1>
+    <p class="muted">{% translate 'Тіл мен деңгей бойынша сүзгілеңіз. Сізге ең сәйкес келетін адамдар жоғарыда тұрады.' %}</p>
+  </div>
+</div>
+
+{% if profile_incomplete %}
+<div class="alert alert-info">{% url 'accounts:profile_edit' as edit_url %}{% blocktranslate %}Нәтиже дәлірек болуы үшін <a href="{{ edit_url }}">профиліңізге</a> ана тіліңізді және үйреніп жүрген тіліңізді қосыңыз.{% endblocktranslate %}</div>
+{% endif %}
+
+<div class="partners-layout">
+<form method="get" class="card filter-side">
+  <h3 class="card-title">{% translate 'Сүзгілер' %}</h3>
+  {% include "partials/_field.html" with field=form.q %}
+  {% include "partials/_field.html" with field=form.language %}
+  {% include "partials/_field.html" with field=form.role %}
+  {% include "partials/_field.html" with field=form.level %}
+  <button class="btn btn-primary btn-block" type="submit">{% translate 'Іздеу' %}</button>
+  <a class="btn btn-ghost btn-block" href="{% url 'accounts:partners' %}">{% translate 'Тазарту' %}</a>
+</form>
+
+<div>
+<p class="result-count">{% translate 'Табылды:' %} <b>{{ total }}</b> {% translate 'серіктес' %}</p>
+<div class="partner-list">
+  {% for u in page %}
+  <article class="card partner-row{% if u.match.perfect %} perfect{% endif %}">
+    <a class="partner-photo" href="{% url 'accounts:user_detail' u.username %}">{% include "partials/_avatar.html" with u=u size="photo" %}</a>
+    <div class="partner-main">
+      <h3><a href="{% url 'accounts:user_detail' u.username %}">{{ u.profile.display_name }}</a>{% if u.match.perfect %} <span class="ribbon">{% translate 'Тамаша сәйкестік' %}</span>{% endif %}</h3>
+      <small class="muted">{% include "partials/_flag.html" with lang=u.profile.native_language %} @{{ u.username }}{% if u.profile.age %} · {{ u.profile.age }} {% translate 'жас' %}{% endif %}{% if u.profile.country %} · {{ u.profile.country }}{% endif %}</small>
+      {% if u.rel == "friends" %}<span class="chip chip-native friend-chip">{% translate 'Досыңыз' %}</span>{% endif %}
+      {% if u.profile.bio %}<p class="partner-bio">{{ u.profile.bio|truncatechars:140 }}</p>{% endif %}
+      <div class="partner-langs">
+        {% if u.profile.native_language %}<span class="chip chip-native">{% translate 'Ана тілі:' %} {{ u.profile.native_language }}</span>{% endif %}
+        {% for ul in u.speaks_list %}{% include "partials/_lang_chip.html" %}{% endfor %}
+        {% for ul in u.learning_list %}{% include "partials/_lang_chip.html" %}{% endfor %}
+        {% for item in u.profile.interests_list|slice:":3" %}<span class="chip chip-soft">{{ item }}</span>{% endfor %}
+      </div>
+      {% if u.match.can_help_me %}<p class="match-line">{% translate 'Сізге көмектеседі:' %} {% for l in u.match.can_help_me %}{{ l.label }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+      {% if u.profile.availability %}<p class="muted small">{% translate 'Уақыты:' %} {{ u.profile.availability }}</p>{% endif %}
+    </div>
+    <div class="partner-actions">
+      <a class="btn btn-primary" href="{% url 'accounts:user_detail' u.username %}">{% translate 'Профильді көру' %}</a>
+      <form method="post" action="{% url 'chat:start' u.username %}">{% csrf_token %}<button class="btn btn-outline" type="submit">{% translate 'Жазу' %}</button></form>
+      <div class="partner-friend">{% include "partials/_friend_button.html" with target=u rel=u.rel rel_req=u.rel_req size="btn-sm" %}</div>
+    </div>
+  </article>
+  {% empty %}
+  <div class="empty-state card">
+        <h3>{% translate 'Ешкім табылмады' %}</h3>
+    <p class="muted">{% translate 'Басқа тіл немесе деңгейді таңдап көріңіз.' %}</p>
+  </div>
+  {% endfor %}
+</div>
+
+{% if page.has_other_pages %}
+<nav class="pagination">
+  {% if page.has_previous %}<a class="btn btn-light btn-sm" href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page.previous_page_number }}">{% translate 'Алдыңғы' %}</a>{% endif %}
+  <span>{{ page.number }} / {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a class="btn btn-light btn-sm" href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page.next_page_number }}">{% translate 'Келесі' %}</a>{% endif %}
+</nav>
+{% endif %}
+</div>
+</div>
+{% endblock %}

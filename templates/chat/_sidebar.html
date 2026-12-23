@@ -1,0 +1,22 @@
+{% load i18n %}<aside class="chat-sidebar">
+  <div class="chat-sidebar-head">
+    <h2>{% translate "Хабарламалар" %}</h2>
+    <a class="btn btn-light btn-sm" href="{% url 'accounts:partners' %}">{% translate '+ Жаңа' %}</a>
+  </div>
+  <ul class="conv-list">
+    {% for item in items %}
+    <li>
+      <a href="{% url 'chat:conversation' item.conversation.pk %}" class="conv-item{% if conversation and conversation.pk == item.conversation.pk %} active{% endif %}">
+        {% include "partials/_avatar.html" with u=item.other size="md" %}
+        <div class="conv-body">
+          <div class="conv-top"><b>{{ item.other.profile.display_name }}</b>{% if item.last %}<small>{{ item.last.created_at|date:"H:i" }}</small>{% endif %}</div>
+          <div class="conv-last">{% if item.last %}{% if item.last.author_id == user.id %}{% translate 'Сіз:' %} {% endif %}{% if item.last.audio %}{% translate 'Дауыстық хабарлама' context 'chat' %}{% else %}{{ item.last.text|truncatechars:42 }}{% endif %}{% else %}<i>{% translate 'Әзірге хабарлама жоқ' %}</i>{% endif %}</div>
+        </div>
+        {% if item.unread %}<span class="badge">{{ item.unread }}</span>{% endif %}
+      </a>
+    </li>
+    {% empty %}
+    <li class="empty">{% translate 'Чаттар әзірге жоқ.' %} <a href="{% url 'accounts:partners' %}">{% translate 'Серіктес табыңыз' %}</a>.</li>
+    {% endfor %}
+  </ul>
+</aside>

@@ -1,0 +1,23 @@
+{% load i18n %}<form method="post" action="{{ action }}" class="form word-form" data-word-form>
+  {% csrf_token %}
+  {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
+  {% include "partials/_field.html" with field=form.language %}
+  <div class="field">
+    <label for="{{ form.word.id_for_label }}">{{ form.word.label }} <span class="req">*</span></label>
+    <div class="input-with-btn">
+      {{ form.word }}
+      <button type="button" class="btn btn-ai" data-ai-fill title="{% translate 'AI аударма, түсіндірме және мысалдар береді' %}">AI</button>
+    </div>
+    {% for error in form.word.errors %}<small class="error">{{ error }}</small>{% endfor %}
+  </div>
+  <div class="ai-fill-status" data-ai-status></div>
+  <div class="form-grid">
+    {% include "partials/_field.html" with field=form.translation %}
+    {% include "partials/_field.html" with field=form.transcription %}
+  </div>
+  {% include "partials/_field.html" with field=form.meaning %}
+  {% include "partials/_field.html" with field=form.example %}
+  <div class="ai-examples-preview" data-ai-examples></div>
+  <button class="btn btn-primary btn-block" type="submit">{{ submit_label }}</button>
+</form>
+{{ language_codes|json_script:"language-codes" }}

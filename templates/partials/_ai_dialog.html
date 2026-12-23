@@ -1,0 +1,13 @@
+{% load i18n %}<dialog class="ai-dialog" id="ai-dialog">
+  <div class="ai-dialog-head">
+    <div><b>{% translate 'AI сөздік' %}</b><small class="muted">{% translate 'Google Translate + AI түсіндірмесі' %}</small></div>
+    <button type="button" class="icon-btn" data-ai-close title="{% translate 'Жабу' %}">×</button>
+  </div>
+  <form class="ai-search" id="ai-dialog-form">
+    <input class="input" type="text" name="text" id="ai-dialog-input" maxlength="200" placeholder="{% translate 'Сөз немесе тіркес жазыңыз…' %}" autocomplete="off" required>
+    <button class="btn btn-primary" type="submit">{% translate 'Іздеу' %}</button>
+  </form>
+  <div class="ai-dialog-body" id="ai-dialog-result">
+    <p class="muted center small">{% translate 'Кез келген тілдегі сөзді жазыңыз. Аудармасы сіздің ана тіліңізде шығады.' %}</p>
+  </div>
+</dialog>

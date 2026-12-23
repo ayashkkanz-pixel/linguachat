@@ -1,0 +1,12 @@
+{% load i18n %}<div class="profile-cover cover-{{ p.banner_preset|default:'violet' }}"{% if p.banner %} style="background-image: url('{{ p.banner.url }}')"{% endif %}>
+  {% if editable %}
+  <div class="banner-actions">
+    <form method="post" action="{% url 'accounts:banner_update' %}" enctype="multipart/form-data">{% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+      <label class="btn btn-light btn-sm upload-label" title="{% translate 'Ұсынылатын өлшем: 1400×420 px' %}">{% translate 'Баннерге сурет қою' %}
+        <input type="file" name="banner" accept="image/*" hidden data-autosubmit>
+      </label>
+    </form>
+  </div>
+  {% endif %}
+</div>
