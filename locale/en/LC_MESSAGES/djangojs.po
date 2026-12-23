@@ -1,0 +1,155 @@
+#
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "AI аудармашы"
+msgstr "AI translator"
+
+msgid ""
+"Кез келген сөз немесе тіркестің аудармасын, мағынасын, транскрипциясын және "
+"мысалдарын алыңыз."
+msgstr ""
+"Get the translation, meaning, transcription and examples for any word or "
+"phrase."
+
+msgid "Тілді автоматты анықтау"
+msgstr "Detect language"
+
+msgid "Ауыстыру"
+msgstr "Swap"
+
+msgid "Мысалы: breathtaking, look forward to, Fernweh, 사랑…"
+msgstr "For example: breathtaking, look forward to, Fernweh, 사랑…"
+
+msgid "Мысал:"
+msgstr "Try:"
+
+msgid "Соңғы іздеулер:"
+msgstr "Recent searches:"
+
+msgid "Аударма алу мүмкін болмады."
+msgstr "Couldn’t get a translation."
+
+msgid "Сақтау мүмкін болмады."
+msgstr "Couldn’t save."
+
+msgid "«%s» сөзі жүктеліп жатыр"
+msgstr "Loading “%s”"
+
+msgid "Басқа аудармалар"
+msgstr "Other translations"
+
+msgid "Мағынасы"
+msgstr "Meaning"
+
+msgid "Мысалдар"
+msgstr "Examples"
+
+msgid "Синонимдер"
+msgstr "Synonyms"
+
+msgid ""
+"AI кілті қосылмаған, сондықтан тек Google Translate нәтижесі көрсетілді."
+msgstr "No AI key is set, so only the Google Translate result is shown."
+
+msgid "Google Translate-те ашу"
+msgstr "Open in Google Translate"
+
+msgid "Сөздікке қосу"
+msgstr "Add to vocabulary"
+
+msgid "Сақталуда…"
+msgstr "Saving…"
+
+msgid "Сөздікке қосылды"
+msgstr "Added to vocabulary"
+
+msgid "онлайн режим"
+msgstr "live"
+
+msgid "қалыпты режим"
+msgstr "standard mode"
+
+msgid "%s жазып жатыр…"
+msgstr "%s is typing…"
+
+msgid "AI мысалдары (сөзбен бірге сақталады)"
+msgstr "AI examples (saved with the word)"
+
+msgid "AI «%s» сөзін талдап жатыр…"
+msgstr "AI is analysing “%s”…"
+
+msgid "Басқа нұсқалар: %s."
+msgstr "Other options: %s."
+
+msgid "Толтырылды (%s)."
+msgstr "Filled in (%s)."
+
+msgid "Нәтиже: %s / %s сөз."
+msgstr "Result: %s / %s words."
+
+msgid "Дұрыс!"
+msgstr "Correct!"
+
+msgid "Қате. Дұрыс жауап: %s"
+msgstr "Wrong. Correct answer: %s"
+
+msgid "Тест үшін сөздікте кемінде 4 түрлі аударма болуы керек."
+msgstr "The quiz needs at least 4 different translations in your vocabulary."
+
+msgid "Байланыс орнамады. Желі тікелей қосылуға рұқсат бермеуі мүмкін."
+msgstr "Could not connect. The network may block direct connections."
+
+msgid "Экранды көрсету"
+msgstr "Share screen"
+
+msgid "Көрсетуді тоқтату"
+msgstr "Stop sharing"
+
+msgid "Қоңырау үшін онлайн режим (WebSocket) керек. Бетті жаңартып көріңіз."
+msgstr "Calls need online mode (WebSocket). Try reloading the page."
+
+msgid "%s есімді серіктеске қоңырау шалынуда…"
+msgstr "Calling %s…"
+
+msgid "Жауап болмады."
+msgstr "No answer."
+
+msgid "Қосылуда…"
+msgstr "Connecting…"
+
+msgid "%s қоңырау шалып жатыр"
+msgstr "%s is calling you"
+
+msgid "Қоңырау: %s"
+msgstr "Call: %s"
+
+msgid "Қабылданбаған қоңырау."
+msgstr "Missed call."
+
+msgid "Серіктес қазір басқа қоңырауда."
+msgstr "Your partner is in another call."
+
+msgid "Серіктес қоңырауды қабылдамады."
+msgstr "Your partner declined the call."
+
+msgid "Қоңырау аяқталды."
+msgstr "Call ended."
+
+msgid "Байланыс үзілді."
+msgstr "Connection lost."
+
+msgid "Дауыс"
+msgstr "Voice"
+
+msgid "Тоқтату және жіберу"
+msgstr "Stop and send"
+
+msgid "Дауыстық хабарламаны жіберу мүмкін болмады."
+msgstr "Couldn't send the voice message."
+
+msgid "Микрофонға рұқсат берілмеді."
+msgstr "Microphone access was denied."

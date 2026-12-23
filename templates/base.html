@@ -15,8 +15,7 @@
   {% block head %}{% endblock %}
 </head>
 
-<body class="{% block body_class %}{% endblock %}" data-i18n-url="{% url 'json-catalog' %}" {% if user.is_authenticated
-  %} data-ai-url="{% url 'learning:ai_lookup' %}" data-word-add-url="{% url 'learning:word_add' %}" {% endif %}>
+<body class="{% block body_class %}{% endblock %}" data-i18n-url="{% url 'json-catalog' %}" {% if user.is_authenticated %} data-ai-url="{% url 'learning:ai_lookup' %}" data-word-add-url="{% url 'learning:word_add' %}" {% endif %}>
   {% with ns=request.resolver_match.namespace un=request.resolver_match.url_name %}
   <header class="navbar">
     <div class="container nav-inner">
@@ -28,34 +27,27 @@
       <nav class="nav-links" data-nav>
         <a href="{% url 'core:home' %}" class="{% if ns == 'core' %}active{% endif %}">{% translate "Басты бет" %}</a>
         {% if user.is_authenticated %}
-        <a href="{% url 'accounts:partners' %}" class="{% if un == 'partners' %}active{% endif %}">{% translate
-          "Серіктес іздеу" %}</a>
-        <a href="{% url 'accounts:friends' %}" class="{% if un == 'friends' %}active{% endif %}">{% translate "Достар"
-          %}{% if friend_requests_total %} <span class="badge">{{ friend_requests_total }}</span>{% endif %}</a>
-        <a href="{% url 'chat:inbox' %}" class="{% if ns == 'chat' %}active{% endif %}">{% translate "Хабарламалар" %}{%
-          if unread_total %} <span class="badge">{{ unread_total }}</span>{% endif %}</a>
-        <a href="{% url 'learning:words' %}" class="{% if ns == 'learning' %}active{% endif %}">{% translate "Сөздік"
-          %}</a>
+        <a href="{% url 'accounts:partners' %}" class="{% if un == 'partners' %}active{% endif %}">{% translate "Серіктес іздеу" %}</a>
+        <a href="{% url 'accounts:friends' %}" class="{% if un == 'friends' %}active{% endif %}">{% translate "Достар" %}{% if friend_requests_total %} <span class="badge">{{ friend_requests_total }}</span>{% endif %}</a>
+        <a href="{% url 'chat:inbox' %}" class="{% if ns == 'chat' %}active{% endif %}">{% translate "Хабарламалар" %}{% if unread_total %} <span class="badge">{{ unread_total }}</span>{% endif %}</a>
+        <a href="{% url 'learning:words' %}" class="{% if ns == 'learning' %}active{% endif %}">{% translate "Сөздік" %}</a>
         <a href="{% url 'accounts:profile' %}"
           class="{% if un == 'user_detail' or un == 'profile_edit' %}active{% endif %}">{% translate "Профиль" %}</a>
         {% endif %}
         <details class="lang-menu" data-lang-menu>
-          <summary aria-label="{% translate 'Тіл' %}">{% if LANG == "kk" %}ҚАЗ{% elif LANG == "ru" %}РУС{% else %}ENG{%
-            endif %}</summary>
+          <summary aria-label="{% translate 'Тіл' %}">{% if LANG == "kk" %}ҚАЗ{% elif LANG == "ru" %}РУС{% else %}ENG{% endif %}</summary>
           <form action="{% url 'set_language' %}" method="post">{% csrf_token %}
             <input name="next" type="hidden" value="{{ request.get_full_path }}">
             {% for code, name in LANGS %}
             <button type="submit" name="language" value="{{ code }}" class="{% if code == LANG %}on{% endif %}"
-              lang="{{ code }}">{% if code == "kk" %}Қазақша{% elif code == "ru" %}Русский{% else %}English{% endif
-              %}</button>
+              lang="{{ code }}">{% if code == "kk" %}Қазақша{% elif code == "ru" %}Русский{% else %}English{% endif %}</button>
             {% endfor %}
           </form>
         </details>
         {% if user.is_authenticated %}
         <div class="nav-user">
           {% include "partials/_avatar.html" with u=user size="sm" %}
-          {% if user.is_staff %}<a class="nav-admin" href="{% url 'admin:index' %}">{% translate "Әкімші" %}</a>{% endif
-          %}
+          {% if user.is_staff %}<a class="nav-admin" href="{% url 'admin:index' %}">{% translate "Әкімші" %}</a>{% endif %}
           <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="btn btn-ghost btn-sm"
               type="submit">{% translate "Шығу" %}</button></form>
         </div>
@@ -86,8 +78,7 @@
     <div class="container footer-inner">
       <span>© 2026 LinguaChat. {% translate "Тілдік серіктестер платформасы" %}</span>
       <nav class="footer-links"><a href="{% url 'core:terms' %}">{% translate "Пайдалану шарттары" %}</a><a
-          href="{% url 'core:privacy' %}">{% translate "Құпиялылық саясаты" %}</a><a href="{% url 'admin:index' %}">{%
-          translate "Әкімші панелі" %}</a></nav>
+          href="{% url 'core:privacy' %}">{% translate "Құпиялылық саясаты" %}</a><a href="{% url 'admin:index' %}">{% translate "Әкімші панелі" %}</a></nav>
     </div>
   </footer>
   {% endblock %}

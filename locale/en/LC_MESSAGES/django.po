@@ -1,0 +1,1491 @@
+#
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Мәзір"
+msgstr "Menu"
+
+msgid "Басты бет"
+msgstr "Home"
+
+msgid "Серіктес іздеу"
+msgstr "Find partners"
+
+msgid "Достар"
+msgstr "Friends"
+
+msgid "Хабарламалар"
+msgstr "Messages"
+
+msgid "Сөздік"
+msgstr "Vocabulary"
+
+msgid "Профиль"
+msgstr "Profile"
+
+msgid "Тіл"
+msgstr "Language"
+
+msgid "Әкімші"
+msgstr "Admin"
+
+msgid "Шығу"
+msgstr "Log out"
+
+msgid "Кіру"
+msgstr "Log in"
+
+msgid "Тіркелу"
+msgstr "Sign up"
+
+msgid "Жабу"
+msgstr "Close"
+
+msgid "Тілдік серіктестер платформасы"
+msgstr "Language exchange platform"
+
+msgid "Пайдалану шарттары"
+msgstr "Terms of use"
+
+msgid "Құпиялылық саясаты"
+msgstr "Privacy policy"
+
+msgid "Әкімші панелі"
+msgstr "Admin panel"
+
+msgid "AI сөздік: сөздің аудармасы мен мағынасы"
+msgstr "AI dictionary: translation and meaning"
+
+msgid "AI сөздік"
+msgstr "AI dictionary"
+
+msgid "Достарыңыз және достық сұраныстары."
+msgstr "Your friends and friend requests."
+
+msgid "Жаңа достар табу"
+msgstr "Find new friends"
+
+msgid "Достар ("
+msgstr "Friends ("
+
+msgid "Келген сұраныстар"
+msgstr "Incoming requests"
+
+msgid "Жіберілген ("
+msgstr "Sent ("
+
+msgid "бұрын"
+msgstr "ago"
+
+msgid "Қабылдау"
+msgstr "Accept"
+
+msgid "Бас тарту"
+msgstr "Decline"
+
+msgid "Жаңа сұраныстар жоқ"
+msgstr "No new requests"
+
+msgid "Жауап күтілуде ·"
+msgstr "Waiting for reply ·"
+
+msgid "Сұранысты қайтару"
+msgstr "Cancel request"
+
+msgid "Жіберілген сұраныстар жоқ"
+msgstr "No sent requests"
+
+msgid "Жазу"
+msgstr "Message"
+
+msgid "Әзірге достар жоқ"
+msgstr "No friends yet"
+
+msgid "Серіктес іздеу бетінен адамдарға «Дос болу» сұранысын жіберіңіз."
+msgstr "Send an “Add friend” request from the partner search page."
+
+msgid "Жүйеге кіру"
+msgstr "Log in"
+
+msgid "Қайта келгеніңізге қуаныштымыз"
+msgstr "Welcome back"
+
+msgid "Аккаунтыңыз жоқ па?"
+msgstr "No account yet?"
+
+msgid "Тілдік серіктестерді іздеу"
+msgstr "Find language partners"
+
+msgid ""
+"Тіл мен деңгей бойынша сүзгілеңіз. Сізге ең сәйкес келетін адамдар жоғарыда "
+"тұрады."
+msgstr "Filter by language and level. The best matches are shown first."
+
+msgid "Сүзгілер"
+msgstr "Filters"
+
+msgid "Іздеу"
+msgstr "Search"
+
+msgid "Тазарту"
+msgstr "Reset"
+
+msgid "Табылды:"
+msgstr "Found:"
+
+msgid "серіктес"
+msgstr "partners"
+
+msgid "Тамаша сәйкестік"
+msgstr "Great match"
+
+msgid "жас"
+msgstr "y.o."
+
+msgid "Досыңыз"
+msgstr "Friend"
+
+msgid "Ана тілі:"
+msgstr "Native:"
+
+msgid "Сізге көмектеседі:"
+msgstr "Can help you with:"
+
+msgid "Уақыты:"
+msgstr "Time:"
+
+msgid "Профильді көру"
+msgstr "View profile"
+
+msgid "Ешкім табылмады"
+msgstr "Nobody found"
+
+msgid "Басқа тіл немесе деңгейді таңдап көріңіз."
+msgstr "Try another language or level."
+
+msgid "Алдыңғы"
+msgstr "Previous"
+
+msgid "Келесі"
+msgstr "Next"
+
+msgid ""
+"Нәтиже дәлірек болуы үшін <a href=\"%(edit_url)s\">профиліңізге</a> ана "
+"тіліңізді және үйреніп жүрген тіліңізді қосыңыз."
+msgstr ""
+"For better matches, add your native language and the language you are "
+"learning to your <a href=\"%(edit_url)s\">profile</a>."
+
+msgid "Профильді өңдеу"
+msgstr "Edit profile"
+
+msgid "Жеке профиль"
+msgstr "My profile"
+
+msgid "Баннер, аватар, тілдер және өзіңіз туралы толық ақпаратты толтырыңыз."
+msgstr "Fill in your banner, avatar, languages and details about yourself."
+
+msgid "Аватарды өшіру"
+msgstr "Remove avatar"
+
+msgid "Негізгі ақпарат"
+msgstr "Basic info"
+
+msgid "Тіл үйрену"
+msgstr "Language learning"
+
+msgid "Өзім туралы"
+msgstr "About me"
+
+msgid "Әлеуметтік желілер"
+msgstr "Social media"
+
+msgid "Сақтау"
+msgstr "Save"
+
+msgid "Менің тілдерім"
+msgstr "My languages"
+
+msgid "Өшіру"
+msgstr "Delete"
+
+msgid "Әзірге тіл қосылмаған. Үйреніп жүрген тіліңізді қосыңыз"
+msgstr "No languages yet. Add the language you are learning"
+
+msgid "Тіл қосу"
+msgstr "Add language"
+
+msgid "+ Қосу"
+msgstr "+ Add"
+
+msgid "Деңгейлер: A1, A2: бастауыш; B1, B2: орта; C1, C2: жоғары."
+msgstr "Levels: A1, A2 beginner; B1, B2 intermediate; C1, C2 advanced."
+
+msgid "LinguaChat-қа қосылып, тілдік серіктес тап."
+msgstr "Join LinguaChat and find a language partner."
+
+msgid "Аккаунт ашу"
+msgstr "Create account"
+
+msgid "Аккаунтыңыз бар ма?"
+msgstr "Already have an account?"
+
+msgid ""
+"«Аккаунт ашу» батырмасын басу арқылы сіз <a href=\"%(terms_url)s\">пайдалану"
+" шарттарымен</a> келісесіз және <a href=\"%(privacy_url)s\">құпиялылық "
+"саясатымен</a> таныстыңыз."
+msgstr ""
+"By clicking “Create account” you agree to the <a "
+"href=\"%(terms_url)s\">terms of use</a> and accept the <a "
+"href=\"%(privacy_url)s\">privacy policy</a>."
+
+msgid "● Сөйлесуге дайын"
+msgstr "● Open to chat"
+
+msgid "Қазір бос емес"
+msgstr "Busy now"
+
+msgid "дос"
+msgstr "friends"
+
+msgid "Хабарлама жазу"
+msgstr "Send a message"
+
+msgid "сізге достық сұранысын жіберді."
+msgstr "sent you a friend request."
+
+msgid "Тілдері"
+msgstr "Languages"
+
+msgid "Ана тілі"
+msgstr "Native language"
+
+msgid "көрсетілмеген"
+msgstr "not set"
+
+msgid "Үйреніп жүрген тілдері"
+msgstr "Learning"
+
+msgid "жоқ"
+msgstr "none"
+
+msgid "Еркін сөйлейтін тілдері"
+msgstr "Speaks fluently"
+
+msgid "Өзі туралы"
+msgstr "About"
+
+msgid "Әзірге сипаттама жоқ."
+msgstr "No description yet."
+
+msgid "Қызығушылықтары"
+msgstr "Interests"
+
+msgid "Сөйлесуге ұнайтын тақырыптар"
+msgstr "Favourite topics"
+
+msgid "Толық ақпарат"
+msgstr "Details"
+
+msgid "Жасы"
+msgstr "Age"
+
+msgid "Жынысы"
+msgstr "Gender"
+
+msgid "Ел / қала"
+msgstr "Country / city"
+
+msgid "Оқу / жұмыс"
+msgstr "Study / work"
+
+msgid "Мақсаты"
+msgstr "Goal"
+
+msgid "Сөйлесу форматы"
+msgstr "Chat format"
+
+msgid "Ыңғайлы уақыт"
+msgstr "Preferred time"
+
+msgid "Платформада"
+msgstr "On LinguaChat since"
+
+msgid "Сәйкестік"
+msgstr "Match"
+
+msgid "Тамаша тілдік серіктес"
+msgstr "Great language partner"
+
+msgid "Сізге көмектесе алады:"
+msgstr "Can help you with:"
+
+msgid "Сіз оған көмектесе аласыз:"
+msgstr "You can help with:"
+
+msgid "Ортақ қызығушылықтар:"
+msgstr "Shared interests:"
+
+msgid "Ортақ тілдер әзірге табылмады, бірақ сөйлесіп көруге болады!"
+msgstr "No shared languages yet, but you can still chat!"
+
+msgid "Достары"
+msgstr "Friends"
+
+msgid "Барлық достар"
+msgstr "All friends"
+
+msgid "Әзірге достар жоқ."
+msgstr "No friends yet."
+
+msgid "Серіктес табыңыз"
+msgstr "Find a partner"
+
+msgid "Статистика"
+msgstr "Stats"
+
+msgid "сақталған сөз"
+msgstr "saved words"
+
+msgid "үйренетін тіл"
+msgstr "languages learning"
+
+msgid "Чат:"
+msgstr "Chat:"
+
+msgid "Артқа"
+msgstr "Back"
+
+msgid "қосылуда…"
+msgstr "connecting…"
+
+msgid "Аудару және түсіндіру"
+msgstr "Translate and explain"
+
+msgid "Сөйлесуді бастаңыз! Мысалы: «Hi! Nice to meet you. Сәлем!»"
+msgstr "Start the conversation! For example: “Hi! Nice to meet you.”"
+
+msgid "Хабарлама жазыңыз… (Enter: жіберу, Shift+Enter: жаңа жол)"
+msgstr "Write a message… (Enter to send, Shift+Enter for a new line)"
+
+msgid "Жіберу"
+msgstr "Send"
+
+msgid ""
+"Хабарламадағы кез келген сөзді белгілеңіз (немесе екі рет басыңыз). AI оның "
+"аудармасы мен мағынасын көрсетеді."
+msgstr ""
+"Select any word in a message (or double-click it). AI shows its translation "
+"and meaning."
+
+msgid "Сөзді жазыңыз…"
+msgstr "Type a word…"
+
+msgid "Аудару"
+msgstr "Translate"
+
+msgid "Менің сөздігім"
+msgstr "My vocabulary"
+
+msgid "Чатты таңдаңыз"
+msgstr "Choose a chat"
+
+msgid ""
+"Сол жақтағы тізімнен сөйлесуді ашыңыз немесе жаңа тілдік серіктес табыңыз."
+msgstr "Open a conversation on the left or find a new partner."
+
+msgid "+ Жаңа"
+msgstr "+ New"
+
+msgid "Сіз:"
+msgstr "You:"
+
+msgid "Әзірге хабарлама жоқ"
+msgstr "No messages yet"
+
+msgid "Чаттар әзірге жоқ."
+msgstr "No chats yet."
+
+msgid "Қауымдастық"
+msgstr "Community"
+
+msgid "Барлығы"
+msgstr "All"
+
+msgid "Жақын"
+msgstr "Nearby"
+
+msgid "Аты немесе тілі бойынша іздеу"
+msgstr "Search by name or language"
+
+msgid "үйренеді:"
+msgstr "learns:"
+
+msgid "Тілді тірі адамдармен үйрен"
+msgstr "Learn languages with real people"
+
+msgid ""
+"Сен үйренетін тілде сөйлейтін, ал сенің тіліңді үйренгісі келетін адамды "
+"тап."
+msgstr ""
+"Find someone who speaks the language you’re learning and wants to learn "
+"yours."
+
+msgid "Қай тілді үйренесің?"
+msgstr "What are you learning?"
+
+msgid "Серіктес табу"
+msgstr "Find a partner"
+
+msgid "Мен үйренгім келеді…"
+msgstr "I want to learn…"
+
+msgid "басқа"
+msgstr "more"
+
+msgid "LinguaChat деген не?"
+msgstr "What is LinguaChat?"
+
+msgid ""
+"Әр тілдің иесі бір-бірінен үйренетін орын. Жазысасың, бір-біріңнің қатеңді "
+"түзетесің, жаңа сөздерді сөздікке сақтайсың."
+msgstr ""
+"A place where native speakers learn from each other. You chat, correct each "
+"other’s mistakes and save new words to your vocabulary."
+
+msgid "Үйреніп жүргені:"
+msgstr "Learning:"
+
+msgid "Бұл қалай жұмыс істейді?"
+msgstr "How does it work?"
+
+msgid "Саяхат. Ал “кітап” ағылшынша қалай?"
+msgstr "Travel. How do you say “кітап” in English?"
+
+msgid "Хабарлама жазу…"
+msgstr "Write a message…"
+
+msgid "Хабарлама жаз"
+msgstr "Send messages"
+
+msgid "Чат бетті жаңартпай жұмыс істейді. Серіктесің жазып жатқанын көресің."
+msgstr ""
+"The chat works without reloading. You see when your partner is typing."
+
+msgid "Қатені түзет"
+msgstr "Correct mistakes"
+
+msgid ""
+"Серіктесіңнің сөйлемін дұрыстап, қайтадан жібер. Ол қай жерде қателескенін "
+"бірден көреді."
+msgstr ""
+"Fix your partner’s sentence and send it back. They see right away where they"
+" went wrong."
+
+msgid "Сөзді аудар"
+msgstr "Translate words"
+
+msgid ""
+"Хабарламадағы таныс емес сөзді белгіле. AI сөздік аудармасын, мағынасын және"
+" мысалдарын көрсетеді."
+msgstr ""
+"Select an unfamiliar word in a message. The AI dictionary shows its "
+"translation, meaning and examples."
+
+msgid "Сөздікке сақта"
+msgstr "Save to vocabulary"
+
+msgid ""
+"Жаңа сөздер жеке сөздігіңе түседі. Кейін оларды карточкамен және тестпен "
+"қайталайсың."
+msgstr ""
+"New words go to your personal vocabulary. Later you review them with "
+"flashcards and quizzes."
+
+msgid "Қазір сөйлесуге дайын"
+msgstr "Ready to chat now"
+
+msgid "Серіктесіңді бүгін тап"
+msgstr "Find your partner today"
+
+msgid "%(users)s қатысушы · %(langs)s тіл · тегін"
+msgstr "%(users)s members · %(langs)s languages · free"
+
+msgid "%(a)s мен %(b)s <b>LinguaChat-та</b> танысты."
+msgstr "%(a)s and %(b)s met <b>on LinguaChat</b>."
+
+msgid "Дұрысы: I <u>have</u> many books."
+msgstr "Correct: I <u>have</u> many books."
+
+msgid "Соңғы өзгеріс: 7 желтоқсан 2026 ж."
+msgstr "Last updated: 7 December 2026"
+
+msgid "Қандай деректер жиналады"
+msgstr "What data we collect"
+
+msgid ""
+"Тіркелгенде: аты-жөніңіз, пайдаланушы атыңыз, email және құпиясөздің "
+"шифрланған түрі."
+msgstr ""
+"At sign-up: your name, username, email and an encrypted form of your "
+"password."
+
+msgid ""
+"Профильде өзіңіз толтырған мәлімет: фото, ел, тілдер, қызығушылықтар, туған "
+"күн."
+msgstr ""
+"What you fill in on your profile: photo, country, languages, interests, "
+"birthday."
+
+msgid "Чаттағы хабарламалар және сөздігіңізге қосқан сөздер."
+msgstr "Chat messages and the words you add to your vocabulary."
+
+msgid "Не үшін қолданылады"
+msgstr "How we use it"
+
+msgid ""
+"Деректер серіктес іздеу, чат жұмысы және жеке сөздік үшін ғана қолданылады. "
+"Біз оларды сатпаймыз және жарнама үшін бермейміз."
+msgstr ""
+"Data is used only for partner search, chat and your vocabulary. We don’t "
+"sell it or share it for advertising."
+
+msgid "Кім көреді"
+msgstr "Who can see it"
+
+msgid ""
+"Профиліңізді (email-ден басқа) тіркелген қатысушылар көреді. Хабарламаны тек"
+" сіз бен сұхбаттасыңыз көресіз. Әкімші ережелерді бұзу туралы шағымды "
+"тексергенде ғана хабарламаларды ашуы мүмкін."
+msgstr ""
+"Registered members see your profile (except email). Only you and your "
+"partner see your messages. An admin may open messages only when checking a "
+"report of rule violation."
+
+msgid "Сыртқы сервистер"
+msgstr "Third-party services"
+
+msgid ""
+"AI сөздікке жазған сөз аудару үшін Google Translate-ке және AI провайдеріне "
+"жіберіледі. Сайт Google Fonts және flagcdn.com-нан қаріп пен ту суреттерін "
+"жүктейді."
+msgstr ""
+"Words you enter in the AI dictionary are sent to Google Translate and the AI"
+" provider for translation. The site loads fonts from Google Fonts and flags "
+"from flagcdn.com."
+
+msgid ""
+"Тек жүйеге кіру сессиясы мен CSRF қорғанысына қажетті cookie қолданылады. "
+"Аналитика мен жарнамалық cookie жоқ."
+msgstr ""
+"We only use cookies needed for login sessions and CSRF protection. No "
+"analytics or advertising cookies."
+
+msgid "Деректерді өшіру"
+msgstr "Deleting your data"
+
+msgid ""
+"Аккаунтты және барлық деректеріңізді өшіруді әкімшіден сұрай аласыз. Сұраныс"
+" 30 күн ішінде орындалады."
+msgstr ""
+"You can ask the admin to delete your account and all your data. Requests are"
+" handled within 30 days."
+
+msgid "1. Жалпы ереже"
+msgstr "1. General"
+
+msgid ""
+"LinguaChat тіл үйренушілерге бір-бірімен танысып, жазысуға мүмкіндік беретін"
+" сайт. Тіркелген сәттен бастап сіз осы шарттармен келісесіз."
+msgstr ""
+"LinguaChat is a site where language learners meet and chat with each other. "
+"By signing up you agree to these terms."
+
+msgid "2. Аккаунт"
+msgstr "2. Account"
+
+msgid ""
+"Тіркелу үшін 14 жастан асқан болуыңыз керек. Құпиясөзіңізді ешкімге "
+"бермеңіз. Аккаунтыңыздан жасалған әрекеттерге өзіңіз жауаптысыз."
+msgstr ""
+"You must be over 14 to sign up. Never share your password. You are "
+"responsible for actions taken from your account."
+
+msgid "3. Мінез-құлық ережелері"
+msgstr "3. Code of conduct"
+
+msgid "Басқа қатысушыларды қорлауға, қорқытуға және спам жіберуге болмайды."
+msgstr "Do not insult, threaten or spam other members."
+
+msgid "Біреудің атынан тіркелуге және жалған мәлімет жазуға болмайды."
+msgstr "Do not sign up as someone else or give false information."
+
+msgid "Сайтты жарнама таратуға немесе ақша сұрауға пайдалануға болмайды."
+msgstr "Do not use the site to advertise or ask for money."
+
+msgid "Ережені бұзған аккаунтты әкімші ескертусіз бұғаттай алады."
+msgstr "The admin may block accounts that break the rules without warning."
+
+msgid "4. Контент"
+msgstr "4. Content"
+
+msgid ""
+"Профиліңізге жүктеген фото мен мәтін өзіңізге тиесілі. Оларды сайтта "
+"көрсетуге рұқсат бересіз. Аккаунтты өшірсеңіз, бұл деректер де өшіріледі."
+msgstr ""
+"Photos and text you upload belong to you. You allow us to show them on the "
+"site. If you delete your account, they are deleted too."
+
+msgid "5. AI сөздік"
+msgstr "5. AI dictionary"
+
+msgid ""
+"Аударма мен түсіндірмені Google Translate және AI сервистері автоматты түрде"
+" жасайды. Олар қате болуы мүмкін, сондықтан маңызды мәтінді қосымша "
+"тексеріңіз."
+msgstr ""
+"Translations and explanations are generated automatically by Google "
+"Translate and AI services. They can be wrong, so double-check anything "
+"important."
+
+msgid "6. Жауапкершілік"
+msgstr "6. Liability"
+
+msgid ""
+"Сайт «бар қалпында» ұсынылады. Қатысушылар арасындағы сөйлесуге LinguaChat "
+"жауап бермейді, бірақ шағым түссе, оны қарайды."
+msgstr ""
+"The site is provided “as is”. LinguaChat is not responsible for "
+"conversations between members but reviews every report."
+
+msgid "7. Байланыс"
+msgstr "7. Contact"
+
+msgid "Сұрақ пен шағымды сайт әкімшісіне жазыңыз."
+msgstr "Send questions and reports to the site admin."
+
+msgid "Жаттығу"
+msgstr "Practice"
+
+msgid "Флэш-карточкалар немесе тест арқылы сөздеріңізді қайталаңыз."
+msgstr "Review your words with flashcards or a quiz."
+
+msgid "Сөздік әзірге бос"
+msgstr "Your vocabulary is empty"
+
+msgid "Жаттығуды бастау үшін кемінде бір сөз қосыңыз."
+msgstr "Add at least one word to start practising."
+
+msgid "Сөз қосу"
+msgstr "Add a word"
+
+msgid "Флэш-карточка"
+msgstr "Flashcards"
+
+msgid "Тест"
+msgstr "Quiz"
+
+msgid "Аударманы көру үшін басыңыз"
+msgstr "Click to see the translation"
+
+msgid "Тағы қайталаймын"
+msgstr "Review again"
+
+msgid "Білемін"
+msgstr "I know it"
+
+msgid "Жарайсыз!"
+msgstr "Well done!"
+
+msgid "Қайтадан"
+msgstr "Again"
+
+msgid "Сөздікке оралу"
+msgstr "Back to vocabulary"
+
+msgid "AI аудармашы"
+msgstr "AI translator"
+
+msgid ""
+"Кез келген сөз немесе тіркестің аудармасын, мағынасын, транскрипциясын және "
+"мысалдарын алыңыз."
+msgstr ""
+"Get the translation, meaning, transcription and examples for any word or "
+"phrase."
+
+msgid "Тілді автоматты анықтау"
+msgstr "Detect language"
+
+msgid "Ауыстыру"
+msgstr "Swap"
+
+msgid "Мысалы: breathtaking, look forward to, Fernweh, 사랑…"
+msgstr "For example: breathtaking, look forward to, Fernweh, 사랑…"
+
+msgid "Мысал:"
+msgstr "Try:"
+
+msgid "Соңғы іздеулер:"
+msgstr "Recent searches:"
+
+msgid ""
+"Жаңа сөздерді сақтап, жеке сөздік жасаңыз және оларды жаттығу арқылы "
+"қайталаңыз."
+msgstr "Save new words to your vocabulary and review them in practice."
+
+msgid "Жаттығуды бастау"
+msgstr "Start practice"
+
+msgid "Барлық сөз"
+msgstr "Total words"
+
+msgid "Үйренілген"
+msgstr "Learned"
+
+msgid "Қайталау керек"
+msgstr "To review"
+
+msgid "Прогресс"
+msgstr "Progress"
+
+msgid "Жаңа сөз қосу"
+msgstr "Add a new word"
+
+msgid "+ Сөздікке қосу"
+msgstr "+ Add to vocabulary"
+
+msgid "Тілдер бойынша"
+msgstr "By language"
+
+msgid "Тіл көрсетілмеген"
+msgstr "No language"
+
+msgid "Сөз іздеу…"
+msgstr "Search words…"
+
+msgid "Барлық тілдер"
+msgstr "All languages"
+
+msgid "Жаңа"
+msgstr "New"
+
+msgid "Сүзу"
+msgstr "Filter"
+
+msgid "Сөз"
+msgstr "Word"
+
+msgid "Аудармасы"
+msgstr "Translation"
+
+msgid "Күйі"
+msgstr "Status"
+
+msgid "Тыңдау"
+msgstr "Listen"
+
+msgid "Мысалдар ("
+msgstr "Examples ("
+
+msgid "Үйрендім"
+msgstr "Learned"
+
+msgid "Өңдеу"
+msgstr "Edit"
+
+msgid "Өшіру керек пе?"
+msgstr "Delete?"
+
+msgid "Сөздік бос. Чатта немесе осы беттегі форма арқылы сөз қосыңыз."
+msgstr ""
+"Your vocabulary is empty. Add words from a chat or with the form on this "
+"page."
+
+msgid ""
+"Сөзді жазып, <b>AI</b> батырмасын басыңыз. Аудармасы, мағынасы және мысалдар"
+" өзі толтырылады"
+msgstr ""
+"Type a word and click <b>AI</b>. The translation, meaning and examples fill "
+"in automatically"
+
+msgid "Сөзді өңдеу"
+msgstr "Edit word"
+
+msgid "Болдырмау"
+msgstr "Cancel"
+
+msgid "AI аударма, түсіндірме және мысалдар береді"
+msgstr "AI gives a translation, explanation and examples"
+
+msgid "Google Translate + AI түсіндірмесі"
+msgstr "Google Translate + AI explanation"
+
+msgid "Сөз немесе тіркес жазыңыз…"
+msgstr "Type a word or phrase…"
+
+msgid ""
+"Кез келген тілдегі сөзді жазыңыз. Аудармасы сіздің ана тіліңізде шығады."
+msgstr ""
+"Type a word in any language. The translation appears in your native "
+"language."
+
+msgid "Аватарды өзгерту"
+msgstr "Change avatar"
+
+msgid "Фото"
+msgstr "Photo"
+
+msgid "Ұсынылатын өлшем: 1400×420 px"
+msgstr "Recommended size: 1400×420 px"
+
+msgid "Баннерге сурет қою"
+msgstr "Upload banner photo"
+
+msgid "Достар тізімінен алып тастау керек пе?"
+msgstr "Remove from friends?"
+
+msgid "Достар тізімінен алу"
+msgstr "Remove from friends"
+
+msgid "Алып тастау"
+msgstr "Remove"
+
+msgid "Сұраныс жіберілді"
+msgstr "Request sent"
+
+msgid "Қайтару"
+msgstr "Cancel"
+
+msgid "Дос болу"
+msgstr "Add friend"
+
+msgid "Ана тілі ретінде"
+msgstr "As native language"
+
+msgid "Пайдаланушылар мен тілдер"
+msgstr "Users and languages"
+
+msgid "Логин"
+msgstr "Username"
+
+msgid "Тек латын әріптері (a-z), сандар және _ белгісі. Мысалы: aruzhan99"
+msgstr "Latin letters (a-z), digits and _ only. For example: aruzhan99"
+
+msgid "Құпиясөз"
+msgstr "Password"
+
+msgid "Кемінде 8 таңба, тек сандардан тұрмауы керек."
+msgstr "At least 8 characters, not only digits."
+
+msgid "Құпиясөзді қайталаңыз"
+msgstr "Repeat password"
+
+msgid "Мысалы: Аружан Серікова"
+msgstr "For example: Aruzhan Serikova"
+
+msgid "Email/логин немесе құпиясөз қате."
+msgstr "Wrong email/username or password."
+
+msgid "Бұл аккаунт бұғатталған."
+msgstr "This account is blocked."
+
+msgid "Email немесе логин"
+msgstr "Email or username"
+
+msgid "Ана тіліңізді таңдаңыз"
+msgstr "Choose your native language"
+
+msgid "саяхат, кітап оқу, музыка"
+msgstr "travel, reading, music"
+
+msgid "кино, технология, тамақ"
+msgstr "films, tech, food"
+
+msgid "Қазақстан, Астана"
+msgstr "Kazakhstan, Astana"
+
+msgid "Студент, Astana Polytechnic"
+msgstr "Student, Astana Polytechnic"
+
+msgid "Кешкі 19:00–22:00"
+msgstr "Evenings 19:00–22:00"
+
+msgid "Тілді таңдаңыз"
+msgstr "Choose a language"
+
+msgid "Аты, қызығушылық..."
+msgstr "Name, interest..."
+
+msgid "Аты-жөні"
+msgstr "Full name"
+
+msgid "Электрондық пошта"
+msgstr "Email"
+
+msgid "Бұл тілде сөйлейтіндер"
+msgstr "Speaks"
+
+msgid "Бұл тілді үйреніп жүргендер"
+msgstr "Learning"
+
+msgid "Кімді іздейсіз"
+msgstr "Looking for"
+
+msgid "Деңгей"
+msgstr "Level"
+
+msgid ""
+"Логин латын әрпінен басталып, тек латын әріптері, сандар және _ белгісінен "
+"тұруы керек (3-30 таңба)."
+msgstr ""
+"Username must start with a Latin letter and contain only Latin letters, "
+"digits and _ (3–30 characters)."
+
+msgid "Бұл email бойынша аккаунт бар."
+msgstr "An account with this email already exists."
+
+msgid "Көрсетпеу"
+msgstr "Prefer not to say"
+
+msgid "Мақсатыңызды таңдаңыз"
+msgstr "Choose your goal"
+
+msgid "Бұл тіл тізіміңізде бар."
+msgstr "This language is already on your list."
+
+msgid "Бұл тіл сіздің ана тіліңіз."
+msgstr "This is your native language."
+
+msgid "Деңгейді таңдаңыз."
+msgstr "Choose a level."
+
+msgid "Өзіңіз туралы қысқаша жазыңыз..."
+msgstr "Write a few words about yourself..."
+
+msgid "Кез келген деңгей"
+msgstr "Any level"
+
+msgid "A1 (бастауыш)"
+msgstr "A1 (beginner)"
+
+msgid "A2 (қарапайым)"
+msgstr "A2 (elementary)"
+
+msgid "B1 (орта)"
+msgstr "B1 (intermediate)"
+
+msgid "B2 (ортадан жоғары)"
+msgstr "B2 (upper intermediate)"
+
+msgid "C1 (жоғары)"
+msgstr "C1 (advanced)"
+
+msgid "C2 (еркін)"
+msgstr "C2 (proficient)"
+
+msgid "Әйел"
+msgstr "Female"
+
+msgid "Ер"
+msgstr "Male"
+
+msgid "Саяхат"
+msgstr "Travel"
+
+msgid "Мансап / жұмыс"
+msgstr "Career / work"
+
+msgid "Шетелде оқу"
+msgstr "Study abroad"
+
+msgid "Емтихан (IELTS, TOEFL, ...)"
+msgstr "Exam (IELTS, TOEFL, ...)"
+
+msgid "Мәдениетке қызығушылық"
+msgstr "Interest in culture"
+
+msgid "Басқа"
+msgstr "Other"
+
+msgid "Кез келген"
+msgstr "Any"
+
+msgid "Мәтінмен жазысу"
+msgstr "Text chat"
+
+msgid "Дауыстық хабарлама"
+msgstr "Voice messages"
+
+msgid "Бейне қоңырау"
+msgstr "Video call"
+
+msgid "Күлгін"
+msgstr "Violet"
+
+msgid "Мұхит"
+msgstr "Ocean"
+
+msgid "Күн батуы"
+msgstr "Sunset"
+
+msgid "Орман"
+msgstr "Forest"
+
+msgid "Түнгі аспан"
+msgstr "Night sky"
+
+msgid "Шабдалы"
+msgstr "Peach"
+
+msgid "Атауы"
+msgstr "Name"
+
+msgid "Ағылшынша атауы"
+msgstr "English name"
+
+msgid "Коды (ISO)"
+msgstr "Code (ISO)"
+
+msgid "Ту (emoji)"
+msgstr "Flag (emoji)"
+
+msgid "Тілдер"
+msgstr "Languages"
+
+msgid "Баннер суреті"
+msgstr "Banner image"
+
+msgid "Баннер түсі"
+msgstr "Banner colour"
+
+msgid "Туған күні"
+msgstr "Date of birth"
+
+msgid "Оқу орны / жұмысы"
+msgstr "Study / work"
+
+msgid "Тіл үйрену мақсаты"
+msgstr "Learning goal"
+
+msgid "Қызығушылықтар"
+msgstr "Interests"
+
+msgid "Сөйлесуге ыңғайлы уақыт"
+msgstr "Preferred time to chat"
+
+msgid "Жаңа серіктестермен сөйлесуге дайынмын"
+msgstr "Open to chatting with new partners"
+
+msgid "Құрылған уақыты"
+msgstr "Created"
+
+msgid "Профильдер"
+msgstr "Profiles"
+
+msgid "Түрі"
+msgstr "Type"
+
+msgid "Деңгейі"
+msgstr "Level"
+
+msgid "Пайдаланушы тілі"
+msgstr "User language"
+
+msgid "Пайдаланушылар тілдері"
+msgstr "User languages"
+
+msgid "Жіберілген уақыты"
+msgstr "Sent at"
+
+msgid "Жауап берілген уақыты"
+msgstr "Answered at"
+
+msgid "Достық сұранысы"
+msgstr "Friend request"
+
+msgid "Достық сұраныстары"
+msgstr "Friend requests"
+
+msgid "Пайдаланушы"
+msgstr "User"
+
+msgid "Үтір арқылы жазыңыз: саяхат, музыка, кітап"
+msgstr "Comma-separated: travel, music, books"
+
+msgid "Мысалы: кино, технология, тамақ"
+msgstr "For example: films, tech, food"
+
+msgid "Мысалы: кешкі 19:00–22:00, демалыс күндері"
+msgstr "For example: evenings 19:00–22:00, weekends"
+
+msgid "Үйреніп жүрмін"
+msgstr "Learning"
+
+msgid "Еркін сөйлеймін"
+msgstr "Fluent"
+
+msgid "Күтуде"
+msgstr "Pending"
+
+msgid "Қабылданды"
+msgstr "Accepted"
+
+msgid "Бас тартылды"
+msgstr "Declined"
+
+msgid "Кімнен"
+msgstr "From"
+
+msgid "Кімге"
+msgstr "To"
+
+msgid "Достық сұранысы қайтарылды."
+msgstr "Friend request cancelled."
+
+msgid "Тіркелу сәтті өтті! Енді профиліңізді толтырыңыз."
+msgstr "You’re signed up! Now fill in your profile."
+
+msgid "Профиль сақталды."
+msgstr "Profile saved."
+
+msgid "Аватар өшірілді."
+msgstr "Avatar removed."
+
+msgid "Баннер жаңартылды."
+msgstr "Banner updated."
+
+msgid "Сурет файлын таңдаңыз (JPG, PNG, WEBP)."
+msgstr "Choose an image file (JPG, PNG, WEBP)."
+
+msgid "%(name)s тізімнен өшірілді."
+msgstr "%(name)s removed from the list."
+
+msgid "Өзіңізге сұраныс жібере алмайсыз."
+msgstr "You can’t send a request to yourself."
+
+msgid "Сұраныс қабылданбады."
+msgstr "Request declined."
+
+msgid "%(name)s достар тізімінен алынды."
+msgstr "%(name)s removed from friends."
+
+msgid "Аватар жаңартылды."
+msgstr "Avatar updated."
+
+msgid "%(name)s қосылды."
+msgstr "%(name)s added."
+
+msgid "%(name)s енді сіздің досыңыз!"
+msgstr "%(name)s is now your friend!"
+
+msgid "%(name)s пайдаланушысына достық сұранысы жіберілді."
+msgstr "Friend request sent to %(name)s."
+
+msgid "Мәтін"
+msgstr "Text"
+
+msgid "Чат"
+msgstr "Chat"
+
+msgid "Соңғы белсенділік"
+msgstr "Last activity"
+
+msgid "Чат бөлмесі"
+msgstr "Conversation"
+
+msgid "Чат бөлмелері"
+msgstr "Conversations"
+
+msgid "Қосылған уақыты"
+msgstr "Joined at"
+
+msgid "Соңғы оқылған уақыты"
+msgstr "Last read at"
+
+msgid "Чат қатысушысы"
+msgstr "Chat member"
+
+msgid "Чат қатысушылары"
+msgstr "Chat members"
+
+msgid "Хабарлама"
+msgstr "Message"
+
+msgid "Авторы"
+msgstr "Author"
+
+msgid "Өзіңізге хабарлама жаза алмайсыз."
+msgstr "You can’t message yourself."
+
+msgid "LinguaChat әкімшілік панелі"
+msgstr "LinguaChat admin"
+
+msgid "Жүйені басқару"
+msgstr "Site administration"
+
+msgid "Негізгі бөлім"
+msgstr "Core"
+
+msgid ""
+"Аударма сервисі қазір қолжетімсіз. Интернет байланысын тексеріп, кейін "
+"қайталаңыз."
+msgstr ""
+"The translation service is unavailable. Check your connection and try again "
+"later."
+
+msgid "Оқу бөлімі"
+msgstr "Learning"
+
+msgid "Сөздің тілі"
+msgstr "Word language"
+
+msgid "саяхат"
+msgstr "travel"
+
+msgid "AI түсіндірмесі осында шығады"
+msgstr "The AI explanation appears here"
+
+msgid "Транскрипция"
+msgstr "Transcription"
+
+msgid "Сөз табы"
+msgstr "Part of speech"
+
+msgid "Мағынасы (түсіндірме)"
+msgstr "Meaning (explanation)"
+
+msgid "Мысал сөйлем"
+msgstr "Example sentence"
+
+msgid "AI мысалдары"
+msgstr "AI examples"
+
+msgid "Үйреніп болдым"
+msgstr "Learned"
+
+msgid "Қайталау саны"
+msgstr "Times reviewed"
+
+msgid "Сақталған сөз"
+msgstr "Saved word"
+
+msgid "Сақталған сөздер"
+msgstr "Saved words"
+
+msgid "Бастапқы тіл"
+msgstr "Source language"
+
+msgid "Аударма тілі"
+msgstr "Target language"
+
+msgid "Нәтиже"
+msgstr "Result"
+
+msgid "Қолданылу саны"
+msgstr "Times used"
+
+msgid "AI іздеу (кэш)"
+msgstr "AI lookup (cache)"
+
+msgid "AI іздеулері (кэш)"
+msgstr "AI lookups (cache)"
+
+msgid "Сөз бен аударманы толтырыңыз."
+msgstr "Fill in the word and translation."
+
+msgid "Сөз жаңартылды."
+msgstr "Word updated."
+
+msgid "«%(word)s» өшірілді."
+msgstr "“%(word)s” deleted."
+
+msgid "«%(word)s» сөздікке қосылды."
+msgstr "“%(word)s” added to your vocabulary."
+
+msgid "Сөз немесе сөйлем енгізіңіз."
+msgstr "Enter a word or sentence."
+
+msgid "Сұраныс тым көп. Бір минуттан кейін қайталаңыз."
+msgstr "Too many requests. Try again in a minute."
+
+msgid "Аударма алу мүмкін болмады."
+msgstr "Couldn’t get a translation."
+
+msgid "Сақтау мүмкін болмады."
+msgstr "Couldn’t save."
+
+msgid "«%s» сөзі жүктеліп жатыр"
+msgstr "Loading “%s”"
+
+msgid "Басқа аудармалар"
+msgstr "Other translations"
+
+msgid "Мағынасы"
+msgstr "Meaning"
+
+msgid "Мысалдар"
+msgstr "Examples"
+
+msgid "Синонимдер"
+msgstr "Synonyms"
+
+msgid ""
+"AI кілті қосылмаған, сондықтан тек Google Translate нәтижесі көрсетілді."
+msgstr "No AI key is set, so only the Google Translate result is shown."
+
+msgid "Google Translate-те ашу"
+msgstr "Open in Google Translate"
+
+msgid "Сөздікке қосу"
+msgstr "Add to vocabulary"
+
+msgid "Сақталуда…"
+msgstr "Saving…"
+
+msgid "Сөздікке қосылды"
+msgstr "Added to vocabulary"
+
+msgid "онлайн режим"
+msgstr "live"
+
+msgid "қалыпты режим"
+msgstr "standard mode"
+
+msgid "%s жазып жатыр…"
+msgstr "%s is typing…"
+
+msgid "AI мысалдары (сөзбен бірге сақталады)"
+msgstr "AI examples (saved with the word)"
+
+msgid "AI «%s» сөзін талдап жатыр…"
+msgstr "AI is analysing “%s”…"
+
+msgid "Басқа нұсқалар: %s."
+msgstr "Other options: %s."
+
+msgid "Толтырылды (%s)."
+msgstr "Filled in (%s)."
+
+msgid "Нәтиже: %s / %s сөз."
+msgstr "Result: %s / %s words."
+
+msgid "Дұрыс!"
+msgstr "Correct!"
+
+msgid "Қате. Дұрыс жауап: %s"
+msgstr "Wrong. Correct answer: %s"
+
+msgid "Тест үшін сөздікте кемінде 4 түрлі аударма болуы керек."
+msgstr "The quiz needs at least 4 different translations in your vocabulary."
+
+msgid "Қазақ тілі"
+msgstr "Kazakh"
+
+msgid "қазақ"
+msgstr "Kazakh"
+
+msgid "Орыс тілі"
+msgstr "Russian"
+
+msgid "орыс"
+msgstr "Russian"
+
+msgid "Ағылшын тілі"
+msgstr "English"
+
+msgid "ағылшын"
+msgstr "English"
+
+msgid "Неміс тілі"
+msgstr "German"
+
+msgid "неміс"
+msgstr "German"
+
+msgid "Француз тілі"
+msgstr "French"
+
+msgid "француз"
+msgstr "French"
+
+msgid "Испан тілі"
+msgstr "Spanish"
+
+msgid "испан"
+msgstr "Spanish"
+
+msgid "Итальян тілі"
+msgstr "Italian"
+
+msgid "итальян"
+msgstr "Italian"
+
+msgid "Португал тілі"
+msgstr "Portuguese"
+
+msgid "португал"
+msgstr "Portuguese"
+
+msgid "Қытай тілі"
+msgstr "Chinese"
+
+msgid "қытай"
+msgstr "Chinese"
+
+msgid "Корей тілі"
+msgstr "Korean"
+
+msgid "корей"
+msgstr "Korean"
+
+msgid "Жапон тілі"
+msgstr "Japanese"
+
+msgid "жапон"
+msgstr "Japanese"
+
+msgid "Түрік тілі"
+msgstr "Turkish"
+
+msgid "түрік"
+msgstr "Turkish"
+
+msgid "Араб тілі"
+msgstr "Arabic"
+
+msgid "араб"
+msgstr "Arabic"
+
+msgid "Өзбек тілі"
+msgstr "Uzbek"
+
+msgid "өзбек"
+msgstr "Uzbek"
+
+msgid "Қабылдамау"
+msgstr "Decline"
+
+msgid "Микрофон"
+msgstr "Microphone"
+
+msgid "Камера"
+msgstr "Camera"
+
+msgid "Экранды көрсету"
+msgstr "Share screen"
+
+msgid "Аяқтау"
+msgstr "End call"
+
+msgid "Дауыс"
+msgstr "Voice"
+
+msgid "Дауыстық хабарлама жарамсыз немесе тым үлкен."
+msgstr "The voice message is invalid or too large."
+
+msgctxt "chat"
+msgid "Дауыстық хабарлама"
+msgstr "Voice message"
